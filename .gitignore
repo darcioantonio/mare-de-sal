@@ -1,0 +1,7 @@
+publico/
+pc/jogo.pak
+pc/recurso.res
+pc/*.exe
+pc/*.obj
+.DS_Store
+Thumbs.db

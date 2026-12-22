@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maré de Sal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Battle royale em primeira pessoa numa ilha de salinas: pule do avião, ache uma arma e fuja da maré tóxica.">
+<meta name="claude:search" content="Maré de Sal, battle royale em primeira pessoa com 39 bots: avião, paraquedas, armas reais, gás fechando a ilha, caixas de suprimento. Jogo 3D para computador e celular, em português.">
+<meta name="theme-color" content="#061c20">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+<canvas id="tela" tabindex="0" aria-label="Jogo Maré de Sal"></canvas>
+
+<div id="hud" class="camada" hidden>
+  <div id="bussola"><div class="fita"></div></div>
+  <div id="esq"><div id="mini"></div><div id="mare"><i></i><span></span><b></b></div><div id="gente"><span><b id="nvivos">40</b>vivos</span><span><b id="nbaixas">0</b>baixas</span></div></div>
+  <div id="feed"></div>
+  <div id="faixa"><b></b><span></span></div>
+  <div class="dirs"></div>
+  <div id="luneta"><svg viewBox="-100 -100 200 200"><g stroke="#0a0f10" fill="none"><path stroke-width=".5" d="M-100 0H-6M6 0H100M0 -100V-6M0 6V100"/><path stroke-width="2" d="M-100 0H-46M46 0H100M0 46V100"/><path stroke-width=".7" d="M-3 12H3M-3 24H3M-2 36H2M12 -2V2M24 -2V2M36 -2V2M-12 -2V2M-24 -2V2M-36 -2V2"/></g><circle r=".9" fill="#ff3d5e"/></svg></div>
+  <div id="mira"><i class="h e"></i><i class="h d"></i><i class="w c"></i><i class="w b"></i><i class="p"></i></div>
+  <div id="acerto"><i></i><i></i><i></i><i></i></div>
+  <svg id="anel" viewBox="0 0 76 76"><circle cx="38" cy="38" r="33" stroke="#061c2099"/><circle id="anelv" cx="38" cy="38" r="33" stroke="#fff6ee" stroke-dasharray="207.3" transform="rotate(-90 38 38)"/></svg>
+  <div id="usa" hidden><kbd>E</kbd><span><b></b><small></small></span></div>
+  <div id="aviso"></div>
+  <div id="elim"></div>
+  <div id="corpo"><div class="barras"><div class="v"><div class="placas"><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="vida"><s></s><u></u></div></div><div id="nv">100</div></div>
+    <div class="bolso"><span id="bplaca"><svg viewBox="0 0 24 24"><path d="M5 3h14l1 5-2 13H6L4 8z"/></svg><b>0</b><kbd>Q</kbd></span><span id="bkit"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><b>0</b><kbd>F</kbd></span><span id="bgran"><svg viewBox="0 0 24 24"><path d="M9 2h7v3h-2v2.3A7.5 7.5 0 1 1 9 7.4zM17 4l4 4-1.4 1.4L16 6z"/></svg><b>0</b><kbd>G</kbd></span><span id="bfil" class="f" hidden><svg viewBox="0 0 24 24"><path d="M12 2c5 0 8 3 8 8 0 6-3 12-8 12S4 16 4 10c0-5 3-8 8-8zM8 8.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 16h6v2H9z"/></svg><b></b></span></div></div>
+  <div id="arma"><div class="bal"><span></span><small></small></div><div class="n"></div><div class="o"></div></div>
+  <div id="vei" hidden><div class="tc"></div><div class="mi"></div><div class="lin"><span class="al"><b>0</b><small>m de altura</small></span><span class="vl"><b>0</b><small>km/h</small></span></div><div class="vb"><u></u></div><div class="ca"><u></u></div><div class="n"></div></div>
+  <div id="miraV" hidden><svg viewBox="-50 -50 100 100"><g class="t"><circle r="17"/><path d="M-32 0H-21M21 0H32M0 21V32"/></g><g class="k"><path d="M-44 -26V-38H-32M44 -26V-38H32M-44 26V38H-32M44 26V38H32"/></g><circle class="p" r="1.800"/></svg></div>
+  <div id="trava" hidden><i></i><i></i><i></i><i></i></div>
+  <div id="alt" hidden><b></b><br><span>metros do chão</span></div>
+  <div id="descida" hidden><b></b><span></span></div>
+  <div id="espec" hidden><span>Assistindo</span><b></b></div>
+  <div id="desemp" hidden></div>
+</div>
+
+<div id="toque" class="camada" hidden>
+  <div id="alavanca"><div id="bola"></div></div>
+  <button data-b="mapa" aria-label="Mapa"></button><button data-b="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <button data-b="tiro" class="esq" aria-label="Atirar"><svg viewBox="0 0 24 24"><path d="M8 3c3 3 4 6 4 10v8H4v-8C4 9 5 6 8 3zm9 5c2 2 3 4 3 7v6h-6v-6c0-3 1-5 3-7z"/></svg></button>
+  <button data-b="tiro" aria-label="Atirar"><svg viewBox="0 0 24 24"><path d="M8 3c3 3 4 6 4 10v8H4v-8C4 9 5 6 8 3zm9 5c2 2 3 4 3 7v6h-6v-6c0-3 1-5 3-7z"/></svg></button>
+  <button data-b="mira" aria-label="Mirar"><svg viewBox="0 0 24 24"><path d="M11 2h2v5h-2zM11 17h2v5h-2zM2 11h5v2H2zM17 11h5v2h-5zM12 9.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></button>
+  <button data-b="pula" aria-label="Pular ou escalar"><svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg></button>
+  <button data-b="ag" aria-label="Agachar ou deslizar"><svg viewBox="0 0 24 24"><path d="M12 21l-8-9h5V3h6v9h5z"/></svg></button>
+  <button data-b="rec" aria-label="Recarregar"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v4L6 5.500 12 0z"/></svg></button>
+  <button data-b="troca" aria-label="Trocar de arma"><svg viewBox="0 0 24 24"><path d="M7 3l-5 5 5 5V10h10V6H7zM17 11l5 5-5 5v-3H7v-4h10z"/></svg></button>
+  <button data-b="gran" aria-label="Granada"><svg viewBox="0 0 24 24"><path d="M9 2h7v3h-2v2.300A7.500 7.500 0 1 1 9 7.400zM17 4l4 4-1.400 1.400L16 6z"/></svg></button>
+  <button data-b="placa" aria-label="Pôr placa"><svg viewBox="0 0 24 24"><path d="M5 3h14l1 5-2 13H6L4 8z"/></svg></button>
+  <button data-b="usa" class="sair" aria-label="Sair do veículo">Sair</button>
+  <button data-b="kit" aria-label="Usar kit"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></button>
+</div>
+
+<div id="mapa" class="camada" hidden><div class="q"></div></div>
+
+<div id="menu" class="camada" hidden>
+  <div class="lado">
+    <h1>Maré<br>de Sal</h1>
+    <p class="sub">Quarenta caem na ilha. A maré tóxica fecha. Fica um.</p>
+    <button class="jogar" id="bjogar">Pular na ilha</button>
+    <div class="seg" id="dif" role="group" aria-label="Dificuldade"><button data-d="0">Fácil</button><button data-d="1">Normal</button><button data-d="2">Difícil</button></div>
+    <div class="linhas"><button id="bcomo">Como jogar</button><button id="bajustes">Ajustes</button><button id="bcreditos">Créditos</button><button id="btela">Tela cheia</button><button id="bsair" hidden>Sair do jogo</button><claude-share hidden><button>Compartilhar</button></claude-share></div>
+    <div id="placar"></div>
+  </div>
+</div>
+
+<div id="fim" class="camada" hidden><div><h2></h2><p id="fimsub"></p><div class="r"></div><div class="acoes"><button class="bt p" id="fnova">Jogar de novo</button><button class="bt" id="fassiste">Assistir</button><button class="bt" id="fmenu">Menu</button></div></div></div>
+
+<div id="pausa" class="painel" hidden><div><h2>Pausado</h2><div class="acoes"><button class="bt p" id="pvolta">Voltar ao jogo</button><button class="bt" id="pajustes">Ajustes</button><button class="bt" id="pcomo">Como jogar</button><button class="bt" id="psai">Sair da partida</button><button class="bt" id="pfecha" hidden>Fechar o jogo</button></div></div></div>
+
+<div id="ajustes" class="painel" hidden><div><h2>Ajustes</h2><div class="aj" id="ajl"></div><div class="acoes"><button class="bt p fecha">Pronto</button></div></div></div>
+
+<div id="como" class="painel" hidden><div><h2>Como jogar</h2>
+  <p>Abra o mapa no avião e toque num lugar para marcar. Pule, abra o paraquedas perto do chão e entre na primeira casa: tem arma, munição e placa de colete.</p>
+  <p>A maré rosa fecha a ilha em seis avanços. Dentro dela você perde vida. A caixa com fumaça laranja traz arma lendária.</p>
+  <h3>Teclado e mouse</h3>
+  <div class="teclas"><div>Andar<b>W A S D</b></div><div>Correr<b>Shift</b></div><div>Pular, escalar, saltar janela<b>Espaço</b></div><div>Agachar; correndo, desliza<b>C</b></div><div>Atirar<b>Botão esquerdo</b></div><div>Mirar<b>Botão direito</b></div><div>Recarregar<b>R</b></div><div>Trocar de arma<b>1, 2 ou roda</b></div><div>Pegar arma, abrir caixa<b>E</b></div><div>Pôr placa<b>Q</b></div><div>Usar kit<b>F</b></div><div>Granada<b>G</b></div><div>Golpe<b>V</b></div><div>Mapa<b>M ou Tab</b></div><div>Tela cheia<b>F11</b></div></div>
+  <h3>Carros</h3><p>Chegue perto e aperte E. W e S aceleram e freiam, A e D viram, Espaço é o freio de mão, V buzina, E sai. Correndo, o carro derruba cerca, barril e gente. A caminhonete tem metralhadora: mire com o mouse e atire.</p>
+  <h3>Helicóptero</h3><p>Fica nos círculos com H, marcados no mapa. Espaço sobe, C desce, W A S D voa e o mouse aponta. Botão esquerdo dispara a metralhadora, direito lança míssil: segure a mira num alvo até o quadro fechar e o míssil persegue. E pula fora, e no alto o paraquedas abre.</p>
+  <h3>Celular</h3><p>Segure o celular deitado. O polegar esquerdo anda (empurre até o fim para correr) e o direito olha em volta. O botão de atirar também gira a mira. No helicóptero, as setas sobem e descem e o botão Míssil dispara no alvo travado.</p>
+  <h3>Controle</h3><p>RT atira, LT mira, A pula, B agacha, X recarrega, pega e entra no carro, Y troca, LB placa, RB granada, cima usa kit. No helicóptero, A sobe, B desce e LT lança míssil.</p>
+  <div class="acoes"><button class="bt p fecha">Entendi</button></div></div></div>
+
+<div id="creditos" class="painel" hidden><div><h2>Créditos</h2>
+  <p>Jogo, ilha, construções, avião, carros, mísseis, interface, trilha e programação feitos do zero para Maré de Sal. Estes trabalhos de outras pessoas, com licença livre, entraram nele, adaptados (reduzidos, recoloridos ou reanimados):</p>
+  <h3>Armas</h3><p>M4A1, de Firewarden; SCAR-L, de Hitansh_3DArtist; MP5, de Rotuma; M24, de Naudaff3D; AWM, de erhanmatur; P226, de Alexcanot; M1911, de egorbelous; Remington 870, de tris09 e ccransh; braços “Fps arms”, de bumstrum (DJMaesen), com esqueleto e empunhaduras de ccransh. Todos CC BY 4.0. VSS, de ArmsMuseum (CC0). AK, de Operation Steel Tide, por AetherRadar (MIT), com malhas CC0 de nisu, taradavies e Quaternius. Versões preparadas por IRONLINE, de cktang88 (MIT).</p>
+  <h3>Pessoas e movimentos</h3><p>Military tactical suit, de DanlyVostok; FREE [Military Soldier] RIGGED, de BAMEN; 100STYLE, de Ian Mason, Sebastian Starke e Taku Komura. CC BY 4.0. Universal Animation Library, de Quaternius (CC0).</p>
+  <h3>Cenário</h3><p>Texturas, pedras, objetos e céu de Poly Haven e ambientCG (CC0). Carro queimado, de alexdelker; helicóptero, a partir do UH-60 de helijah (CC BY 4.0). Árvores geradas com EZ-Tree, de Daniel Greenheck (MIT).</p>
+  <h3>Som e efeitos</h3><p>Free Firearm Sound Library, de Ben Jaszczak e equipe; Kenney; rubberduck e coleções CC0 reunidas por lavenderdotpet. Fogo e fumaça: Unity Labs VFX (CC0). Vozes geradas com Kokoro TTS (Apache 2.0).</p>
+  <h3>Letras</h3><p>Saira, de Omnibus-Type (SIL OFL 1.1).</p>
+  <p>Licenças: creativecommons.org/licenses/by/4.0 · opensource.org/license/mit · apache.org/licenses/LICENSE-2.0</p>
+  <div class="acoes"><button class="bt p fecha">Fechar</button></div></div></div>
+
+<div id="carga" class="camada"><div><h1>Maré<br>de Sal</h1><div class="barra"><i></i></div><p id="cargat">Carregando a ilha</p></div></div>
+<div id="deitado" class="camada"><div><h2 style="font-size:44px">Vire o celular</h2><p style="margin-top:10px">O jogo é na horizontal.</p></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

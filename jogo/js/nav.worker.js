@@ -1,0 +1,2 @@
+import {criaNav,prepara,rota,rotaCarro} from './nav.js';
+let ok=false;onmessage=e=>{const m=e.data;if(m.t==='monta'){const t=performance.now();criaNav(m);prepara();ok=true;postMessage({t:'pronto',ms:performance.now()-t})}else if(m.t==='rota'&&ok){const t=performance.now();const r=(m.carro?rotaCarro:rota)(m.a,m.b,m.c,m.d);postMessage({t:'rota',id:m.id,p:new Float32Array(r.p),ok:r.ok,resto:r.resto,ms:performance.now()-t})}};

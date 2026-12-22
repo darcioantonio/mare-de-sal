@@ -1,0 +1,77 @@
+name: Windows
+
+# Compila o MareDeSal.exe, abre o jogo num Windows de verdade e guarda as fotos.
+# Uma etiqueta "v1.0" cria a versão para baixar.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths: ['jogo/**', 'pc/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        shell: cmd
+        run: pc\compila.bat
+
+      - name: Conferir o WebView2
+        shell: pwsh
+        run: |
+          $chave = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          if (-not (Test-Path $chave)) {
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile webview2.exe
+            Start-Process .\webview2.exe -ArgumentList '/silent', '/install' -Wait
+          }
+          "WebView2 $((Get-ItemProperty $chave).pv)"
+
+      - name: Abrir o jogo e fotografar
+        shell: pwsh
+        env:
+          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --enable-unsafe-swiftshader --ignore-gpu-blocklist --autoplay-policy=no-user-gesture-required
+        run: |
+          New-Item -ItemType Directory -Force prova | Out-Null
+          $ruim = 0
+          function Joga($nome, $opcoes) {
+            $p = Start-Process pc\MareDeSal.exe -ArgumentList $opcoes -PassThru
+            $saiu = $p.WaitForExit(330000)
+            "== $nome" | Add-Content prova\registro.txt -Encoding utf8
+            Get-Content "$env:LOCALAPPDATA\MareDeSal\registro.txt" -Encoding utf8 -ErrorAction SilentlyContinue | Add-Content prova\registro.txt -Encoding utf8
+            if (-not $saiu) { $p.Kill(); "$nome travou"; $script:ruim++; return }
+            "$nome terminou com $($p.ExitCode)"
+            if ($p.ExitCode -ne 0 -or -not (Test-Path "prova\$nome.png")) { $script:ruim++ }
+          }
+          $aqui = (Get-Location).Path
+          Joga 'menu' @('--janela', "--foto=$aqui\prova\menu.png", '--espera=4000', '--extra=?n=baixo')
+          Joga 'partida' @('--janela', "--foto=$aqui\prova\partida.png", '--espera=20000', "--roteiro=$aqui\pc\teste.js", '--extra=?teste&n=minimo')
+          Get-Content prova\registro.txt -Encoding utf8
+          Get-ChildItem prova | Format-Table Name, Length
+          if ($ruim) { exit 1 }
+
+      - name: Guardar as provas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prova
+          path: prova
+
+      - name: Guardar o programa
+        uses: actions/upload-artifact@v4
+        with:
+          name: MareDeSal
+          path: pc/MareDeSal.exe
+
+      - name: Criar a versão para baixar
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME pc/MareDeSal.exe --title "Maré de Sal $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file pc/novidades.md
