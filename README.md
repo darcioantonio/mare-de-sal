@@ -1,9 +1,12 @@
 # Maré de Sal
 
+![Três soldados correm pela praça enquanto a maré rosa cobre a cidade](site/img/convite.jpg)
+
 Battle royale em primeira pessoa numa ilha de salinas. Quarenta caem na ilha, a maré tóxica fecha, fica um. Você joga contra 39 inimigos do computador.
 
 - **Windows:** [baixar o MareDeSal.exe](https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe)
-- **Navegador:** jogue pela página do jogo, sem baixar nada
+- **Página do jogo:** [mare-de-sal.vercel.app](https://mare-de-sal.vercel.app)
+- **Navegador:** [jogar sem baixar nada](https://mare-de-sal.vercel.app/jogar/)
 
 ## O que tem
 

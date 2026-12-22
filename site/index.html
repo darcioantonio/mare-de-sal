@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maré de Sal: battle royale grátis para Windows e navegador</title>
+<meta name="description" content="Quarenta caem numa ilha de salinas, a maré tóxica fecha e fica um. Baixe grátis para Windows ou jogue no navegador.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061c20">
+<link rel="canonical" href="https://mare-de-sal.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Maré de Sal">
+<meta property="og:description" content="Quarenta caem na ilha. A maré tóxica fecha. Fica um. Grátis para Windows e navegador.">
+<meta property="og:url" content="https://mare-de-sal.vercel.app/">
+<meta property="og:image" content="https://mare-de-sal.vercel.app/img/convite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Três soldados correm pela praça enquanto a maré rosa cobre a cidade.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/saira-extracondensada-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="barra" id="barra">
+  <a href="#topo" class="marca">Maré de Sal</a>
+  <a class="bt" data-baixar href="https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe">Baixar para Windows</a>
+</div>
+
+<main>
+<section class="capa" id="topo">
+  <video id="filme" muted loop playsinline preload="metadata" poster="img/capa.webp" aria-label="Cenas do jogo: queda de paraquedas, helicóptero, tiroteio na praça, jipe, míssil e a maré rosa chegando">
+    <source src="video/mare.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+    <source src="video/mare.mp4" type="video/mp4">
+  </video>
+  <div class="texto">
+    <h1>Maré <span>de Sal</span></h1>
+    <div class="base">
+      <p class="frase"><span>Quarenta caem na ilha.</span> <span>A maré tóxica fecha.</span> <span>Fica um.</span></p>
+      <div class="acoes">
+        <a class="bt" data-baixar href="https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe">Baixar para Windows</a>
+        <a class="bt claro" data-navegador href="jogar/">Jogar no navegador</a>
+      </div>
+      <p class="nota">Grátis, 32 MB, sem instalar. Você contra 39 inimigos do computador.</p>
+    </div>
+  </div>
+  <button type="button" class="pausa" id="pausa" aria-label="Pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="t" d="M7 4l13 8-13 8z"/></svg></button>
+</section>
+
+<section class="mar" id="ilha">
+  <div class="mapa" role="group" aria-label="Lugares da ilha">
+    <img class="ilha" src="img/ilha.webp" width="1400" height="1400" alt="A ilha vista de cima: salinas rosa ao sul, porto a oeste, base militar ao norte e uma cidade no meio." loading="lazy" decoding="async">
+        <button type="button" data-l="centro" data-t="Praça com coreto, igreja e mais de vinte casas e sobrados para revistar, rua a rua." aria-pressed="true" style="left:52.73%;top:56.05%"><span>Centro Velho</span></button>
+        <button type="button" data-l="farol" data-t="Casas entre coqueiros, um boteco e o farol na ponta da praia." aria-pressed="false" style="left:76.56%;top:73.44%"><span>Vila do Farol</span></button>
+        <button type="button" data-l="porto" data-t="Um navio no cais, dois guindastes e trinta contêineres. Tem onde se esconder de todo lado." aria-pressed="false" style="left:15.82%;top:62.50%"><span>Porto Quebrado</span></button>
+        <button type="button" data-l="salina" data-t="Doze tanques de água rosa em volta da refinaria. Lindo de ver, ruim para se esconder." aria-pressed="false" style="left:43.95%;top:79.30%"><span>Salina Santa Maré</span></button>
+        <button type="button" data-l="base" data-t="Dois hangares, quartéis e uma pista de pouso atrás do muro. Sempre tem um helicóptero esperando." aria-pressed="false" style="left:48.83%;top:19.14%"><span>Base Carcará</span></button>
+        <button type="button" data-l="fazenda" data-t="Celeiro, silos e pasto aberto. Fácil de pousar, fácil de ser visto." aria-pressed="false" style="left:32.23%;top:43.55%"><span>Fazenda São Bento</span></button>
+        <button type="button" data-l="serraria" data-t="Um galpão no meio da mata fechada. Bom para chegar sem ninguém perceber." aria-pressed="false" style="left:22.07%;top:29.30%"><span>Serraria</span></button>
+        <button type="button" data-l="mirante" data-t="A torre de rádio fica no alto do morro, o ponto mais alto da ilha. Quem sobe com um rifle enxerga longe." aria-pressed="false" style="left:63.09%;top:37.21%"><span>Mirante</span></button>
+        <button type="button" data-l="forte" data-t="Muralha de pedra em volta de um pátio só. Fácil de defender, difícil de sair." aria-pressed="false" style="left:84.38%;top:42.97%"><span>Forte da Barra</span></button>
+        <button type="button" data-l="serra" data-t="Quatro turbinas eólicas no alto do costão, de frente para o mar." aria-pressed="false" style="left:74.41%;top:26.17%"><span>Serra dos Ventos</span></button>
+    <svg class="pqd" id="pqd" viewBox="0 0 48 56" aria-hidden="true" style="left:52.73%;top:56.05%"><path d="M2 22C3 8 13 2 24 2s21 6 22 20c-3-3-8-3-11 0-3-4-8-4-11 0-3-4-8-4-11 0-3-3-8-3-11 0z" fill="#fff6ee"/><path d="M13 22c1-10 5-19 11-20-1 6-1 13 0 20-3-4-8-4-11 0zM35 22c3-3 8-3 11 0C45 8 35 2 24 2c6 1 10 10 11 20z" fill="#ff5f86"/><path d="M3 22l20 23M13 22l10 23M24 22v23M35 22L25 45M45 22L25 45" stroke="#fff6ee" stroke-width="1" fill="none"/><path d="M21 44h6l1 7h-2v4h-4v-4h-2z" fill="#fff6ee"/></svg>
+  </div>
+  <div class="lugar">
+    <h2>Escolha onde cair</h2>
+    <p class="intro">Marque um lugar no mapa e pule do avião na hora certa.</p>
+    <figure aria-live="polite">
+      <div class="foto"><img id="foto" src="img/lugares/centro.webp" width="1280" height="800" alt="Centro Velho" loading="lazy" decoding="async"></div>
+      <figcaption><h3 id="lnome">Centro Velho</h3><p id="ltexto">Praça com coreto, igreja e mais de vinte casas e sobrados para revistar, rua a rua.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sal" id="armas">
+  <img class="costa" src="img/costa.svg" alt="" width="1600" height="140">
+  <div class="miolo">
+    <div class="cab">
+      <h2>Dez armas na mesma escala</h2>
+      <p>Do cano curto da Cascavel ao cano sem fim da Harpia. Elas ficam no chão e dentro das casas. A caixa que desce de paraquedas, com fumaça laranja, traz uma lendária.</p>
+    </div>
+    <ul class="parede">
+      <li style="--m:1.2"><img src="img/armas/awm.webp" width="1092" height="244" alt="" loading="lazy" decoding="async"><h3>Harpia .338</h3><p>Rifle de ferrolho. Dano 135, pente de 5.</p></li>
+      <li style="--m:0.68"><img src="img/armas/mp5a5.webp" width="624" height="256" alt="" loading="lazy" decoding="async"><h3>Surucucu 9</h3><p>Submetralhadora. Dano 21, pente de 30.</p></li>
+      <li style="--m:0.216"><img src="img/armas/m1911.webp" width="208" height="136" alt="" loading="lazy" decoding="async"><h3>Veterana .45</h3><p>Pistola. Dano 36, pente de 8.</p></li>
+      <li style="--m:1.092"><img src="img/armas/m24.webp" width="996" height="212" alt="" loading="lazy" decoding="async"><h3>Gavião 24</h3><p>Rifle de ferrolho. Dano 92, pente de 5.</p></li>
+      <li style="--m:0.88"><img src="img/armas/ak47.webp" width="804" height="252" alt="" loading="lazy" decoding="async"><h3>Jagunço 7.62</h3><p>Fuzil. Dano 34, pente de 30.</p></li>
+      <li style="--m:1.014"><img src="img/armas/shotgun.webp" width="924" height="184" alt="" loading="lazy" decoding="async"><h3>Berro 12</h3><p>Escopeta. Dano 9 × 12, pente de 6.</p></li>
+      <li style="--m:0.889"><img src="img/armas/scarl.webp" width="812" height="264" alt="" loading="lazy" decoding="async"><h3>Boitatá S-L</h3><p>Fuzil. Dano 30, pente de 30.</p></li>
+      <li style="--m:0.894"><img src="img/armas/vss.webp" width="816" height="232" alt="" loading="lazy" decoding="async"><h3>Coruja-V</h3><p>Rifle com silenciador. Dano 52, pente de 10.</p></li>
+      <li style="--m:0.84"><img src="img/armas/m4a1.webp" width="768" height="248" alt="" loading="lazy" decoding="async"><h3>CR-4 Carcará</h3><p>Fuzil. Dano 27, pente de 30.</p></li>
+      <li style="--m:0.196"><img src="img/armas/p226.webp" width="188" height="140" alt="" loading="lazy" decoding="async"><h3>Cascavel P9</h3><p>Pistola. Dano 25, pente de 15.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="veiculos" id="veiculos">
+  <div class="miolo"><h2>Vá dirigindo. Ou voando.</h2></div>
+  <picture><source media="(max-width:760px)" srcset="img/veiculos-p.webp"><img src="img/veiculos.webp" width="2400" height="1010" alt="Uma gaiola, um jipe, uma caminhonete armada e um helicóptero parados num tanque de água rosa da salina." loading="lazy" decoding="async"></picture>
+  <dl class="miolo">
+    <div><dt>Gaiola</dt><dd>A mais rápida: chega a 100 km/h.</dd></div>
+    <div><dt>Jipe</dt><dd>Quase 80 km/h, e aguenta mais tiro.</dd></div>
+    <div><dt>Caminhonete</dt><dd>A mais pesada, com metralhadora na caçamba.</dd></div>
+    <div><dt>Helicóptero</dt><dd>Metralhadora e oito mísseis que perseguem o alvo travado.</dd></div>
+  </dl>
+</section>
+
+<section class="baixar" id="baixar">
+  <div class="miolo">
+    <div class="lado">
+      <h2>Baixe e jogue</h2>
+      <a class="bt" data-baixar href="https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe">Baixar para Windows</a>
+      <p class="aviso" id="aviso" role="status"></p>
+      <p>Um arquivo só, de 32 MB. Precisa de Windows 10 ou 11, de 64 bits. O jogo ajusta os gráficos sozinho ao seu computador.</p>
+      <p>Sem Windows? <a href="jogar/">Jogue no navegador</a>, no computador ou no celular deitado.</p>
+    </div>
+    <ol>
+      <li><h3>Abra o MareDeSal.exe</h3><p>Ele fica na pasta Downloads. Não precisa instalar nada.</p></li>
+      <li><h3>Passe pela tela azul do Windows</h3><p>Ela aparece na primeira vez, porque o programa ainda não tem assinatura paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O <a href="https://github.com/darcioantonio/mare-de-sal">código está no GitHub</a>, para quem quiser conferir.</p></li>
+      <li><h3>Pule na ilha</h3><p>O jogo abre em tela cheia. F11 muda para janela.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fim">
+  <img src="img/mare.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+  <div class="miolo">
+    <h2>Fica um.</h2>
+    <div class="acoes">
+      <a class="bt" data-baixar href="https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe">Baixar para Windows</a>
+      <a class="bt claro" data-navegador href="jogar/">Jogar no navegador</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="https://github.com/darcioantonio/mare-de-sal/blob/main/LICENCAS.md">Créditos e licenças</a>
+  <a href="https://github.com/darcioantonio/mare-de-sal">Código no GitHub</a>
+</footer>
+<script src="pagina.js" defer></script>
+</body>
+</html>
