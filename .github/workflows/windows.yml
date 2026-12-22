@@ -1,13 +1,16 @@
 name: Windows
 
 # Compila o MareDeSal.exe, abre o jogo num Windows de verdade e guarda as fotos.
-# Uma etiqueta "v1.0" cria a versão para baixar.
+# Para lançar uma versão: Actions, Windows, Run workflow, e escreva o número (por exemplo, 1.0).
 on:
   push:
     branches: [main]
-    tags: ['v*']
     paths: ['jogo/**', 'pc/**', '.github/workflows/windows.yml']
   workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Número da versão para lançar (vazio só testa)'
+        required: false
 
 permissions:
   contents: write
@@ -94,8 +97,12 @@ jobs:
           path: pc/MareDeSal.exe
 
       - name: Criar a versão para baixar
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'workflow_dispatch' && inputs.versao != ''
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME pc/MareDeSal.exe --title "Maré de Sal $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file pc/novidades.md
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          if ($env:VERSAO -notmatch '^\d+(\.\d+){1,2}$') { 'Escreva a versão só com números e pontos.'; exit 1 }
+          Get-FileHash pc/MareDeSal.exe | Format-List Hash
+          gh release create "v$env:VERSAO" pc/MareDeSal.exe --target $env:GITHUB_SHA --title "Maré de Sal $env:VERSAO" --notes-file pc/novidades.md
