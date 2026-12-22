@@ -253,7 +253,7 @@ function mkProf(n){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+20);g
 const BI=new Float32Array([.5,0,0,0,0,.5,0,0,0,0,.5,0,.5,.5,.5,1]);
 function mira(m,ax,py,az){const R=Qd.distSom,n=S.n,s=C.sol,V=S.V;m.cx=ax;m.cy=py;m.cz=az;M4.olha(V,0,0,0,-s[0],-s[1],-s[2]);const tx=2*R/n;let u=ax*V[0]+py*V[1]+az*V[2],v=ax*V[4]+py*V[5]+az*V[6];u=Math.round(u/tx)*tx;v=Math.round(v/tx)*tx;const w=ax*V[8]+py*V[9]+az*V[10];V[12]=V[0]*u+V[4]*v+V[8]*w+s[0]*90;V[13]=V[1]*u+V[5]*v+V[9]*w+s[1]*90;V[14]=V[2]*u+V[6]*v+V[10]*w+s[2]*90;M4.invRig(S.I,V);M4.orto(S.O,-R,R,-R,R,1,190);M4.mul(m.VP,S.O,S.I);M4.mul(m.BM,BI,m.VP);planos(m.VP,m.pf)}
 const vpG=new Float32Array(16);
-export function sombras(px,py,pz,yaw,prepara,dinamicos){const din=prepara?.()||false;if(!Qd.sombra){liga(2,S.tD);return}const R=Qd.distSom,n=S.n;const ax=px-Math.sin(yaw)*R*.42,az=pz-Math.cos(yaw)*R*.42;const d=hip(ax-S.A.cx,az-S.A.cz),dy=Math.abs(py-S.A.cy);
+export function sombras(px,py,pz,yaw,prepara,dinamicos){const din=prepara?.()||false;if(!Qd.sombra){enviaCena();liga(2,S.tD);return}const R=Qd.distSom,n=S.n;const ax=px-Math.sin(yaw)*R*.42,az=pz-Math.cos(yaw)*R*.42;const d=hip(ax-S.A.cx,az-S.A.cz),dy=Math.abs(py-S.A.cy);
   vpG.set(C.vp);let mexeu=false;const abre=()=>{if(mexeu)return;mexeu=true;gl.viewport(0,0,n,n);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.6,2.5);liga(2,null)};
   if(S.sujo||d>R*.75||dy>16){S.sujo=false;S.et=-1;abre();mira(S.M,ax,py,az);for(let k=0;k<ETAPAS;k++)etapa(S.M,k);troca()}
   else{if(S.et<0&&(d>R*.11||dy>3.5||S.pede)){S.pede=false;mira(S.M,ax,py,az);S.et=0}if(S.et>=0){abre();etapa(S.M,S.et++);if(S.et>=ETAPAS){S.et=-1;troca()}}}

@@ -10,7 +10,7 @@ Battle royale em primeira pessoa numa ilha de salinas. Quarenta caem na ilha, a 
 - Avião, queda livre, paraquedas e gás fechando em seis avanços
 - Dez armas, coletes, kits, granadas e caixa de suprimento
 - Jipe, gaiola, caminhonete com metralhadora e helicóptero com metralhadora e mísseis
-- Ilha de um quilômetro quadrado com dez lugares e mais de setenta construções para entrar
+- Dez lugares para cair e mais de setenta construções para entrar
 - Teclado e mouse, controle ou celular
 
 ## O que há em cada pasta
