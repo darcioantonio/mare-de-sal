@@ -15,6 +15,12 @@
     T.pulaDoAviao();
     await espera(5000);
     const p = T.J.eu;
+    const antes = `${innerWidth}x${innerHeight}`;
+    window.chrome?.webview?.postMessage('tela');
+    await espera(1200);
+    diz(`tela cheia ${antes}, janela ${innerWidth}x${innerHeight}`);
+    window.chrome?.webview?.postMessage('tela');
+    await espera(800);
     diz(`jogador ${p.est}, altura ${(p.y - T.altura(p.x, p.z)).toFixed(0)} m, erros ${(window.erros || []).length} ${(window.erros || []).slice(0, 2).join(' | ')}`);
   })().catch(e => diz('roteiro quebrou: ' + e.message));
 })();
