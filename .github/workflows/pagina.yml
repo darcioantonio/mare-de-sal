@@ -1,0 +1,17 @@
+name: Página
+
+# Confere a página que está no ar: arquivos iguais aos daqui, jogo abrindo no navegador e download funcionando.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright-core@1
+      - run: node testes/pagina.mjs https://mare-de-sal.vercel.app

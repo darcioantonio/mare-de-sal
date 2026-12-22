@@ -5,3 +5,4 @@ pc/*.exe
 pc/*.obj
 .DS_Store
 Thumbs.db
+node_modules/

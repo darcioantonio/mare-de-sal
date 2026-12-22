@@ -54,7 +54,7 @@ jobs:
           }
           $aqui = (Get-Location).Path
           Joga 'menu' @('--janela', "--foto=$aqui\prova\menu.png", '--espera=4000', '--extra=?n=baixo')
-          Joga 'partida' @("--foto=$aqui\prova\partida.png", '--espera=20000', "--roteiro=$aqui\pc\teste.js", '--extra=?teste&n=minimo')
+          Joga 'partida' @("--foto=$aqui\prova\partida.png", '--espera=20000', "--roteiro=$aqui\testes\partida.js", '--extra=?teste&n=minimo')
           Get-Content prova\registro.txt -Encoding utf8
           Get-ChildItem prova | Format-Table Name, Length
           if ($ruim) { exit 1 }
