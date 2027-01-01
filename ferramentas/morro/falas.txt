@@ -1,0 +1,101 @@
+p1|p|Morro do Farolete na frente. Segura firme aí atrás.
+c1|c|Atenção, soldado. Sua missão é achar o Caranguejo, o dono do morro. Ninguém sabe onde ele se esconde.
+c2|c|Tem uma casa azul no meio do morro. É lá que a quadrilha guarda a informação. Descobre o endereço dele e termina o serviço.
+p2|p|Foguete! Foguete vindo lá de baixo! Segura!
+p3|p|Passou raspando! Eles não querem a gente aqui!
+p4|p|Mais um! Desvia, desvia!
+p5|p|Campinho livre. Vou encostar. Desce rápido, que eu não posso ficar.
+p6|p|Boa sorte, soldado. Falcão subindo.
+p7|p|Fui atingido! Fui atingido! Estou caindo!
+e1|e|Não! Falcão!
+c3|c|Falcão, responde! Falcão! Soldado, perdemos o helicóptero. Não tem mais resgate por cima. A única saída é descer o morro a pé.
+c4|c|Marquei a casa azul no seu mapa. O caminho, você vai ter que achar sozinho. Cuidado nos becos.
+c5|c|Eles já sabem que você está aí. Fica de olho nas lajes.
+c6|c|É essa a casa. Tem gente armada lá dentro. Limpa o lugar, mas deixa um deles falar.
+e2|e|Acabou! Fica quieto! Cadê o Caranguejo?
+g1|g|Calma, chefia, calma! Eu só tomo conta da casa!
+e3|e|Eu não vou perguntar de novo. Onde é que ele está?
+g2|g|Tá bom, tá bom! Ele tá na quadra, do outro lado do morro! Na casa amarela, com a segurança toda!
+e4|e|Se for mentira, eu volto aqui.
+g3|g|É verdade, eu juro pela minha mãe!
+c7|c|Espera, soldado. Eles prenderam três moradores em casas aí do morro. Se você atacar a quadra agora, eles não saem vivos. Solta os três primeiro. Marquei no mapa.
+c11|c|Você está chegando na quadra. O Caranguejo anda sempre com segurança em volta.
+k1|k|Quem foi que deixou soldado subir no meu morro?
+k2|k|Você veio sozinho? Então vai ficar aqui pra sempre!
+k3|k|Aqui quem manda é o Caranguejo!
+k4|k|Cerca ele! Cerca ele!
+k5|k|Isso aqui não acaba comigo, soldado.
+c8|c|Alvo abatido. Bom trabalho. Agora sai daí! A viatura está esperando lá embaixo, no asfalto.
+c9|c|Tem mais homens subindo atrás de você. Não para!
+c10|c|Missão cumprida, soldado. Bem-vindo de volta.
+b0|a|Olha o soldado ali!
+b1|b|Pega ele! Pega ele!
+b2|d|Tá no beco! Tá no beco!
+b3|a|Desce, desce, desce!
+b4|b|Recarregando! Cobre aí!
+b5|d|Acertaram o parceiro!
+b6|a|Cadê ele?
+b7|b|Correu pra lá!
+b8|d|Vou jogar granada!
+b9|a|Sai do meu morro!
+b10|d|Aqui você não passa!
+b11|b|Ouviu isso? Tem gente ali.
+c13|c|Um livre. Ainda faltam dois.
+c14|c|Dois livres. Falta só um.
+c15|c|Os três estão a salvo. Bom trabalho! Agora sim. Quadra do Alto, marcada no mapa. Vai atrás do Caranguejo.
+c16|c|Cuidado, soldado! Isso aí é morador!
+c17|c|Você já feriu morador demais. Mais um e eu cancelo a missão.
+b12|a|Olha os gambé! Olha os gambé!
+b13|b|Sujou! Sujou! Mete o pé!
+b14|d|Os homi brotou no morro!
+b15|a|Ih, alá! O soldadinho veio sozinho!
+b16|b|Perdeu! Perdeu! Larga a arma!
+b17|d|Tá pensando que tá onde, parceiro?
+b18|a|Aqui é cria do morro, rapá!
+b19|b|Calma, calabreso!
+b20|d|Receba! Receba!
+b21|a|Moiô, moiô! Chama os cria!
+b22|b|Papo reto, tu não desce vivo daqui!
+b23|d|Vai dar ruim pra tu, hein!
+b24|a|Pega a visão! Ele tá ali no beco!
+b25|b|Tá na laje! Olha pra cima!
+b26|d|Brota aqui, então! Brota!
+b27|a|Vixe! Derrubou o parceiro!
+b28|b|O pai tá on! O pai tá on!
+b29|d|Bagulho ficou doido, mano!
+b30|a|Fecha o beco! Fecha o beco!
+b31|b|Qual foi? Qual foi, mané?
+b32|d|Ei, psiu! Tá perdido, é?
+b33|a|Deu ruim! Deu ruim! Recua!
+b34|b|Solta o cachorro! Solta o cachorro!
+b35|d|Já era, playboy!
+b36|a|Eu avisei que ia dar problema!
+b37|b|Tô sem bala! Me cobre, irmão!
+b38|d|Entrou na casa! Entrou na casa!
+b39|a|Faz o L e corre! Ah, moleque!
+t1|a|E aí, cria? Viu o jogo ontem?
+t2|b|Vi nada, mano. Fiquei de plantão a noite toda.
+t3|d|Esse helicóptero tava muito baixo, tô falando.
+t4|a|Relaxa, menor. Aqui ninguém sobe, não.
+t5|b|Tô com uma fome, mano. Cadê a quentinha?
+t6|d|Fica ligado, que o patrão tá bolado hoje.
+m0|m|Pelo amor de Deus, moço, não atira!
+m1|m|Sou trabalhador, sou trabalhador!
+m2|m|Abaixa, gente! Abaixa!
+m3|m|Bom dia, moço. Cuidado aí, tem homem armado mais pra baixo.
+m4|m|Eles passaram por aqui agorinha mesmo.
+m5|m|Eita, que hoje o morro tá quente.
+m6|m|Não vi nada, não sei de nada!
+f0|f|Ai, meu Deus do céu!
+f1|f|Entra, entra! Fecha essa porta!
+f2|f|De novo esse tiroteio, gente? Eu acabei de estender a roupa!
+f3|f|Vai com Deus, meu filho.
+f4|f|Moço, tem umas pessoas presas numa casa ali!
+f5|f|Não atira, tem família aqui!
+f6|f|Cadê o meu caramelo? Alguém viu o caramelo?
+r0|f|Socorro! Tem alguém aí? Socorro!
+r1|m|Me tira daqui, por favor!
+r2|f|Graças a Deus! Obrigada, moço, obrigada!
+r3|m|Valeu, irmão! Deus te abençoe!
+o1|o|Olha o carro do ovo passando na sua porta! Trinta ovos, dez reais! Ovo fresquinho, freguesia!
+o2|o|Olha a pamonha, pamonha fresquinha! Curau, bolo de milho e pamonha!

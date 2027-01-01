@@ -10,7 +10,7 @@ export const NIVEIS={
   medio:{sombra:1,sombraTam:2048,distSom:48,capim:1,distPerto:62,distArv:26,distArv2:96,distObj:78,normal:30,tex:1024,msaa:0,brilho:1,esc:[.6,1],dpr:1.25},
   alto:{sombra:2,sombraTam:2048,distSom:52,capim:1,distPerto:74,distArv:38,distArv2:130,distObj:95,normal:45,tex:1024,msaa:4,brilho:1,esc:[.65,1],dpr:1.5},
   ultra:{sombra:2,sombraTam:3072,distSom:64,capim:2,distPerto:95,distArv:52,distArv2:175,distObj:125,normal:60,tex:1024,msaa:4,brilho:1,esc:[.8,1],dpr:2}};
-export const E={nivel:'medio',W:0,H:0,w:0,h:0,esc:1,exp:1.02,dano:0,gas:0,clarao:0,luneta:0,desfoque:0,sat:1,fps:0,ms:0,gpu:0,hz:60,cpu:0};
+export const E={nivel:'medio',W:0,H:0,w:0,h:0,esc:1,exp:1.02,dano:0,gas:0,clarao:0,viagem:0,luneta:0,desfoque:0,sat:1,fps:0,ms:0,gpu:0,hz:60,cpu:0};
 let A={};// alvos
 const FMT=()=>EXT.cbf?[gl.R11F_G11F_B10F,gl.RGB,gl.HALF_FLOAT]:EXT.cbh?[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT]:[gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE];
 function texAlvo(w,h){const[f]=FMT();return tex2d(w,h,f,0,0,undefined,{})}
@@ -27,11 +27,12 @@ function aplicaEsc(){const N=NIVEIS[E.nivel];E.esc=lim(E.esc,N.esc[0],N.esc[1]);
 let pPos,pDesce,pSobe;
 export function progsMotor(){const N=NIVEIS[E.nivel];
   pPos=programa(VS_TELA,`in vec2 vUv;out vec4 o;uniform sampler2D uTexA,uTexB;uniform vec4 uPl,uP2,uP3;
-  vec3 tom(vec3 x){x*=uPl.z;const mat3 a=mat3(.842479,.0784336,.0792237,.0423283,.878469,.0791661,.0423757,.0784336,.879142),b=mat3(1.19688,-.0980209,-.0990297,-.0528969,1.15190,-.0989612,-.0529716,-.0980435,1.15107);x=a*max(x,vec3(1e-6));x=clamp((log2(x)+12.47393)/16.5,0.,1.);vec3 x2=x*x,x4=x2*x2;x=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232;
+  float vg;vec3 tom(vec3 x){x*=uPl.z;const mat3 a=mat3(.842479,.0784336,.0792237,.0423283,.878469,.0791661,.0423757,.0784336,.879142),b=mat3(1.19688,-.0980209,-.0990297,-.0528969,1.15190,-.0989612,-.0529716,-.0980435,1.15107);x=a*max(x,vec3(1e-6));x=clamp((log2(x)+12.47393)/16.5,0.,1.);vec3 x2=x*x,x4=x2*x2;x=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232;
    float l=dot(x,vec3(.2126,.7152,.0722));x=pow(max(x,0.),vec3(1.36,1.33,1.27));l=dot(x,vec3(.2126,.7152,.0722));x=l+(x-l)*uP2.w;x=b*x;return clamp(x,0.,1.);}
   vec3 am(vec2 u){return tom(texture(uTexA,clamp(u,vec2(0.),uP3.xy)*uPl.xy).rgb);}
   float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
-  void main(){vec2 u=vUv;vec2 q=vUv*2.-1.;vec2 p=uP3.zw;
+  void main(){vec2 u=vUv;vec2 q=vUv*2.-1.;vec2 p=uP3.zw;vg=min(1.,fract(uPl.w)*1.001);float vt=floor(uPl.w)*.02;
+  if(vg>.004){float r=length(q);u+=vg*(vec2(sin(vUv.y*9.+vt*1.7),cos(vUv.x*8.+vt*1.3))*.008+q*sin(r*5.-vt*2.1)*.012);}
   #if FXAA
    vec3 m=am(u);float M=lu(m),a=lu(am(u+p*vec2(-1,-1))),b=lu(am(u+p*vec2(1,-1))),c=lu(am(u+p*vec2(-1,1))),d=lu(am(u+p*vec2(1,1)));float mi=min(M,min(min(a,b),min(c,d))),ma=max(M,max(max(a,b),max(c,d)));vec3 k=m;
    if(ma-mi>max(.035,ma*.09)){vec2 r=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float e=max((a+b+c+d)*.03125,.0078),s=1./(min(abs(r.x),abs(r.y))+e);r=clamp(r*s,-7.,7.)*p;vec3 A=.5*(am(u+r*(-1./6.))+am(u+r*(1./6.))),B=A*.5+.25*(am(u+r*-.5)+am(u+r*.5));float L=lu(B);k=(L<mi||L>ma)?A:B;}
@@ -39,6 +40,7 @@ export function progsMotor(){const N=NIVEIS[E.nivel];
   #else
    vec3 k=am(u);
   #endif
+  if(vg>.004){float a=vt*.8;vec2 d=vec2(cos(a),sin(a*1.3))*.014*vg;vec3 f1=am(u+d),f2=am(u-d*1.3);k=mix(k,vec3(f1.r,k.g,f2.b),.75*vg);k=mix(k,max(k,(f1+f2)*.5),.35*vg);float l=lu(k),h=sin(vt*.9+length(q)*2.5)*1.5*vg;vec3 w=vec3(.57735);vec3 kk=k*cos(h)+cross(w,k)*sin(h)+w*dot(w,k)*(1.-cos(h));k=clamp(mix(vec3(l),mix(k,kk,.7),1.+.55*vg),0.,1.);}
   #if BRILHO
    vec3 bl=texture(uTexB,u*uPl.xy).rgb;k=1.-(1.-k)*(1.-clamp(bl*uPl.z*.055/(1.+bl*.05),0.,1.));
   #endif
@@ -67,7 +69,7 @@ export function desenha(foco){conta.tri=0;conta.ch=0;matrizCamera();ligaMundo();
   const ex=E.w/E.aw,ey=E.h/E.ah;
   if(A.b&&pDesce){let u=usa(pDesce.pronto()),src=A.cor,sw=E.aw,sh=E.ah;for(let i=0;i<4;i++){const b=A.b[i];gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,Math.ceil(b.w*ex),Math.ceil(b.h*ey));gl.uniform4f(u.uPl,ex,ey,1/sw,1/sh);gl.uniform4f(u.uP2,i?0:1.35,0,0,0);liga(9,src);triTela();src=b.t;sw=b.w;sh=b.h}
     u=usa(pSobe.pronto());gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=3;i>0;i--){const b=A.b[i],a=A.b[i-1];gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.viewport(0,0,Math.ceil(a.w*ex),Math.ceil(a.h*ey));gl.uniform4f(u.uPl,ex,ey,1/b.w,1/b.h);liga(9,b.t);triTela()}gl.disable(gl.BLEND)}
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,E.W,E.H);const u=usa(pPos.pronto());liga(9,A.cor);if(A.b)liga(10,A.b[0].t);gl.uniform4f(u.uPl,ex,ey,E.exp,0);gl.uniform4f(u.uP2,E.dano,E.gas,E.clarao,1.27*E.sat);gl.uniform4f(u.uP3,1-.5/E.w,1-.5/E.h,1/E.w,1/E.h);triTela();gl.enable(gl.DEPTH_TEST)}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,E.W,E.H);const u=usa(pPos.pronto());liga(9,A.cor);if(A.b)liga(10,A.b[0].t);gl.uniform4f(u.uPl,ex,ey,E.exp,Math.floor((C.cam[3]*50)%8000)+Math.min(.998,Math.max(0,E.viagem)));gl.uniform4f(u.uP2,E.dano,E.gas,E.clarao,1.27*E.sat);gl.uniform4f(u.uP3,1-.5/E.w,1-.5/E.h,1/E.w,1/E.h);triTela();gl.enable(gl.DEPTH_TEST)}
 
 // ---- resolução dinâmica: segura a taxa de quadros antes de o jogador sentir ----
 const T={q:[],livre:[],it:0,som:0,n:0,pior:0,esp:0,ult:0,alvo:0,hist:new Float32Array(240),hi:0};export const Tempo=T;

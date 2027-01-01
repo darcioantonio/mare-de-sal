@@ -1,4 +1,11 @@
-Primeira versão para Windows.
+Chegou o **modo história**: Missão 1, O dono do morro.
+
+- Suba o morro, solte os reféns, derrube o chefe e saia vivo pelo asfalto
+- Ande de moto pelos becos
+- Tiro na cabeça mata, os corpos caem de verdade e a queda machuca
+- Ferido, você manca e erra a mira até usar curativo
+- Tela de missões com capítulos
+- No Battle Royale: paraquedas de países e mira nova
 
 **Como jogar:** baixe o `MareDeSal.exe` e abra. Não precisa instalar nada.
 

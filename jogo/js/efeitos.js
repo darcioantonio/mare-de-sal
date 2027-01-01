@@ -26,6 +26,8 @@ export function part(f,x,y,z,vx,vy,vz,d,s0,s1,r,g,b,a,lz=0,ar=0,gr=0,vr=0,e=0){l
 const S=()=>Math.random()*2-1;
 export function luz(k,x,y,z,r,cr,cg,cb,d){const l=LUZ[k];l.t=0;l.d=d;l.r=r;l.x=x;l.y=y;l.z=z;l.c[0]=cr;l.c[1]=cg;l.c[2]=cb}
 // sup: 0 concreto 1 madeira 2 metal 3 telha 4 capim 5 terra 6 areia 7 pedra 8 tronco -1 chão
+// tiro na cabeça: jato curto para trás
+export function cabeca(x,y,z,dx,dy,dz){for(let i=0;i<9;i++)part('sangue',x+dx*.12,y+dy*.12,z+dz*.12,dx*(1.5+Math.random()*2.6)+S()*.9,dy*2+S()*.9+.7,dz*(1.5+Math.random()*2.6)+S()*.9,.45,.05,.30,1.5,1.2,1.2,.9,0,3,5)}
 export function impacto(x,y,z,nx,ny,nz,sup,forte=1){const s=.9+.5*forte;if(sup===9){for(let i=0;i<3;i++)part('sangue',x,y,z,nx*1.2+S()*.6,ny*1.2+S()*.6+.4,nz*1.2+S()*.6,.32,.05,.26,1.6,1.3,1.3,.85,0,3,2);return}
   const c=sup===2?[.9,.85,.75]:sup===1||sup===8?[.75,.55,.36]:sup===6?[1.25,1.05,.78]:sup===4||sup===5||sup===-1?[.72,.56,.38]:sup===3?[1.0,.52,.34]:[1.05,1.0,.92];
   for(let i=0;i<3;i++)part('poeira',x+nx*.05,y+ny*.05,z+nz*.05,nx*(1.4+i*.7)+S()*.7,ny*(1.4+i*.7)+S()*.7+.35,nz*(1.4+i*.7)+S()*.7,.5+Math.random()*.35,.06*s,(.34+.16*i)*s,c[0]*1.4,c[1]*1.4,c[2]*1.4,.62,0,4,-.25,S()*2);
@@ -47,6 +49,8 @@ export function sinal(x,y,z,dt,c){if(Math.random()<dt*16)part('nuvem',x+S()*.15,
 let imed=0;const im=new Float32Array(400*16);
 // risco imediato: vale só para este quadro
 export function risco(ax,ay,az,bx,by,bz,l,r,g,b,a=1){if(imed>=400)return;const o=imed++*16;im[o]=(ax+bx)/2;im[o+1]=(ay+by)/2;im[o+2]=(az+bz)/2;im[o+3]=1;im[o+4]=1280/A;im[o+5]=1280/A;im[o+6]=256/A;im[o+7]=256/A;im[o+8]=r;im[o+9]=g;im[o+10]=b;im[o+11]=-a;im[o+12]=(bx-ax)/2;im[o+13]=(by-ay)/2;im[o+14]=(bz-az)/2;im[o+15]=l}
+// coluna de luz: meio largo e borda macia, igual de cima a baixo. a>0 soma luz, a<0 cobre o fundo
+export function facho(x,y0,y1,z,l,r,g,b,a){if(imed>=400)return;const F=FA[FI.brilho],o=imed++*16;im[o]=x;im[o+1]=(y0+y1)/2;im[o+2]=z;im[o+3]=1;im[o+4]=(F[0]+F[2]*.5)/A;im[o+5]=F[1]/A;im[o+6]=0;im[o+7]=F[3]/A;im[o+8]=r;im[o+9]=g;im[o+10]=b;im[o+11]=-a;im[o+12]=0;im[o+13]=(y1-y0)/2;im[o+14]=0;im[o+15]=l}
 export function placa2(f,x,y,z,s,r,g,b,a,rot=0,qd=0,al=0){if(imed>=400)return;const F=FA[FI[f]],o=imed++*16,c=qd%F[4],l=qd/F[4]|0;im[o]=x;im[o+1]=y;im[o+2]=z;im[o+3]=s;im[o+4]=(F[0]+c*F[2])/A;im[o+5]=(F[1]+l*F[3])/A;im[o+6]=F[2]/A;im[o+7]=F[3]/A;im[o+8]=r;im[o+9]=g;im[o+10]=b;im[o+11]=a;im[o+12]=rot;im[o+13]=al;im[o+14]=0;im[o+15]=0}
 // ordem de longe para perto numa chave só: 22 bits de distância e 10 do índice; ordena sem função de comparação
 const ord=new Uint32Array(MX);

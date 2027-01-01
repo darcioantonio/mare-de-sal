@@ -30,6 +30,14 @@ Os trabalhos abaixo são de outras pessoas, com licença livre. Todos foram adap
 | 100STYLE (captura de movimento) | Ian Mason, Sebastian Starke e Taku Komura | CC BY 4.0 | [Zenodo](https://zenodo.org/records/8127870) |
 | Universal Animation Library | Quaternius | CC0 | [quaternius.com](https://quaternius.com) |
 
+### Modo história
+
+| Peça | Autor | Licença | Origem |
+|---|---|---|---|
+| Corpo dos bandidos (malha base) | MakeHuman Community | CC0 | [GitHub](https://github.com/makehumancommunity/makehuman) |
+
+O morro, as casas, a missão, os personagens e as falas são originais. As vozes foram geradas com Kokoro TTS (Apache 2.0).
+
 ## Cenário
 
 | Peça | Autor | Licença | Origem |
@@ -40,12 +48,30 @@ Os trabalhos abaixo são de outras pessoas, com licença livre. Todos foram adap
 | Sikorsky UH-60 Black Hawk (base do helicóptero) | helijah | CC BY 4.0 | [Sketchfab](https://sketchfab.com/3d-models/sikorsky-uh-60-black-hawk-ee81eb66006b4d8980d0cf9ff6304b69) |
 | Árvores, geradas com EZ-Tree | Daniel Greenheck | MIT | [GitHub](https://github.com/dgreenheck/ez-tree) |
 
+## Modo história: o morro
+
+| Peça | Autor | Licença | Origem |
+|---|---|---|---|
+| Traçado das ruas, escadas e casas do morro (adaptado) | © colaboradores do OpenStreetMap | ODbL 1.0 | [openstreetmap.org](https://www.openstreetmap.org/copyright) |
+| Motos, carros, geladeira, fogão, lavadora, micro-ondas, gabinete, torneira, lixeiras, caixas | Mint (mint.gg) | CC0 | [mint-simulator-objects](https://github.com/mintdotgg/mint-simulator-objects), [mint.gg](https://mint.gg/free-3d-models) |
+| Cama, roupeiro, mesas, cadeira, estante, rack, TV, criado, louça | Amazon Web Services | MIT-0 | [aws-robomaker-small-house-world](https://github.com/aws-robotics/aws-robomaker-small-house-world) |
+| Sheen Wood Leather Sofa | Darmstadt Graphics Group, Eric Chadwick; original de Fran Calvente | CC BY 4.0 / CC0 | [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) |
+| Glam Velvet Sofa | Wayfair, Eric Chadwick | CC BY 4.0 | [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) |
+| Commercial Refrigerator | Darmstadt Graphics Group, Eric Chadwick; baseado em Commercial Fridge, de Sean Thomas | CC BY 4.0 | [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) |
+| Cadeira de plástico e bananas | Poly Haven | CC0 | [polyhaven.com](https://polyhaven.com) |
+| Caçamba, panela e bloco de concreto | Open Source Robotics Foundation, Nathan Koenig | CC BY 3.0 | [gazebo_models](https://github.com/osrf/gazebo_models) |
+| Cachorros e aves: Fur Loop, sobre esqueletos de Quaternius | offbyone1, Quaternius | CC0 | [fur-loop](https://github.com/offbyone1/fur-loop) |
+| Corpo dos bandidos e moradores | MakeHuman | CC0 | [makehumancommunity.org](http://www.makehumancommunity.org) |
+
+Os modelos foram reduzidos, recoloridos e juntados numa folha de texturas só.
+
 ## Som e efeitos
 
 | Peça | Autor | Licença |
 |---|---|---|
 | [Free Firearm Sound Library](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) | Ben Jaszczak e equipe | CC0 |
 | Sons de Kenney, rubberduck e coleções reunidas por lavenderdotpet | os próprios | CC0 |
+| Bichos, fogos, risos e outros sons do morro (recortes CC0 do ESC-50 / Freesound) | Bobby Beck, BranRainey, Charliefarley, Eneasz, Heigh-hoo, InDaHouse20, Jace, Konamiuss, LittleBigSounds, Q.K., Sempoo, Zabuhailo, antwash, avrahamy, caculo, daveincamas, djym, dwareing, eksaa, esperri, fauxpress, felix.blume, galeku, ibirdfilm, ipears1, issalcake, jpkweli, jsbarrett, k3pp, keweldog, lmbubec, lovretta, m1a2t3z4, melarancida, morningfrost, musicradiocreative, nfrae, philippe b, polipa, rickyjezz, sagetyrtle, signorvaso, simongray, soundmary, the_yura, tuberatanka, urupin, vibe_crc, waterpump, zeshoog | CC0 |
 | Fogo e fumaça | Unity Labs VFX | CC0 |
 | Vozes, geradas com Kokoro TTS | hexgrad | Apache 2.0 |
 
@@ -54,11 +80,14 @@ Os trabalhos abaixo são de outras pessoas, com licença livre. Todos foram adap
 | Peça | Autor | Licença |
 |---|---|---|
 | Saira | Omnibus-Type | SIL OFL 1.1 |
+| Letras das placas e pichações do morro | autores do Google Fonts | SIL OFL 1.1 / Apache 2.0 |
 | Cabeçalho do WebView2 (`pc/sdk`) | Microsoft | BSD, texto em `pc/sdk/LICENCA-WebView2.txt` |
 
 ## Textos das licenças
 
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0
+- CC BY 3.0: https://creativecommons.org/licenses/by/3.0
+- ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0
 - CC0: https://creativecommons.org/publicdomain/zero/1.0
 - MIT: https://opensource.org/license/mit
 - Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
