@@ -1,6 +1,6 @@
 // Regras da partida: pessoas, balas, dano, itens no chão, maré, avião e caixas de suprimento.
 import {Meu,elenco,camadaDe} from './paises.js';
-import {hip,lim,mix,sorte,escolhe,PI,TAU,Q,suave,amort,HIST} from './nucleo.js';
+import {hip,lim,mix,sorte,escolhe,PI,TAU,Q,suave,amort,HIST,MIS} from './nucleo.js';
 import {C} from './cena.js';
 import {W,altura,normalChao,esfera,Qd,limite} from './mundo.js';
 import {K as COL,piso,Piso,teto,empurra,Toque,livre,raio,R,poeCaixa,tiraCaixa,apagaPerto,volta,livreEntre} from './fisica.js';
@@ -61,17 +61,20 @@ export function moveCorpo(p,dt,wx,wz,vm,ac){const G=17;p.pulou=Math.max(0,(p.pul
   if(p.est==='nada'){const k=1-Math.exp(-4*dt);p.vx+=(wx*2.7-p.vx)*k;p.vz+=(wz*2.7-p.vz)*k}else if(p.est==='desliza'){}else if(p.chao){const k=1-Math.exp(-ac*dt);p.vx+=(wx*vm-p.vx)*k;p.vz+=(wz*vm-p.vz)*k}else if(wx||wz){const k=1-Math.exp(-2.6*dt),v=Math.max(vm,Math.min(8.5,hip(p.vx,p.vz)));p.vx+=(wx*v-p.vx)*k;p.vz+=(wz*v-p.vz)*k}
   const alt=p.alt,d=hip(p.vx,p.vz)*dt,n=Math.max(1,Math.ceil(d/.2)),deg=p.chao?.52:.28;let bateu=false;for(let i=0;i<n;i++){p.x+=p.vx*dt/n;p.z+=p.vz*dt/n;if(empurra(p,p.raio,p.y+deg,p.y+alt)){bateu=true;const vn=p.vx*Toque.nx+p.vz*Toque.nz;if(vn<0){p.vx-=vn*Toque.nx;p.vz-=vn*Toque.nz}}}
   p.x=lim(p.x,-506,506);p.z=lim(p.z,-506,506);if(HIST)segura(p);p.bateu=bateu;const y0=p.y,h=piso(p.x,p.y,p.z,p.chao?.56:.32),sup=Piso.sup,id=Piso.id;
-  if(p.est==='nada'){p.y=amort(p.y,-1.22,6,dt);p.vy=0;p.chao=false;if(h>-1.12){p.est='chao';p.chao=true}return}
+  if(p.est==='nada'){p.y=amort(p.y,-1.22,6,dt);p.vy=0;p.chao=false;if(h>-1.12){p.est='chao';p.chao=true}else if(HIST&&p===J.eu&&(wx||wz)){const l=hip(wx,wz);saiDaAgua(p,wx/l,wz/l)}return}
   if(id<0&&h<-1.32&&p.y<-1.1){p.est='nada';p.vy=0;if(p===J.eu||p.corpo.vis)toca('p_agua0',{x:p.x,y:0,z:p.z,v:1});return}
   if(p.chao&&p.pulou<=0){if(h>=p.y-.62){if(id<0){normalChao(_n,p.x,p.z);if(_n[1]<.66&&p.y>.5){const f=(.66-_n[1])*60*dt;p.vx+=_n[0]*f*6;p.vz+=_n[2]*f*6}}p.oy+=h-p.y;p.y=h;p.vy=0;p.sup=sup}else{p.chao=false;p.vy=0}}
   else{p.vy-=G*dt;p.y+=p.vy*dt;if(p.vy>0){const t=teto(p.x,p.y+alt*.7,p.z);if(p.y+alt>t){p.y=t-alt;p.vy=0}}if(p.y<=h&&p.vy<=0){p.y=h;p.chao=true;p.sup=sup;p.aterr=-p.vy;p.vy=0}}
   p.oy=amort(p.oy,0,15,dt);if(Math.abs(p.oy)>.7)p.oy=Math.sign(p.oy)*.7}
 // tenta subir ou pular um obstáculo à frente
-export function tentaSubir(p,fx,fz){const mx=HIST&&p===J.eu?(p.mo?0:p.chao?1.95:1.45):p.chao?1.72:2.0;for(const d of[.52,.8]){const x=p.x+fx*d,z=p.z+fz*d,t=piso(x,p.y+mx,z,0,.10);if(t<p.y+.56||t>p.y+mx)continue;if(!livre(x,z,.22,t+.07,t+1.0))continue;if(!livre(p.x,p.z,.2,Math.max(p.y+.9,t-.3),t+1.0))continue;
+export function tentaSubir(p,fx,fz){const mx=HIST&&p===J.eu?(p.mo?0:p.y<1.4&&MIS===4?3.4:p.chao?1.95:1.45):p.chao?1.72:2.0;for(const d of[.52,.8]){const x=p.x+fx*d,z=p.z+fz*d,t=piso(x,p.y+mx,z,0,.10);if(t<p.y+.56||t>p.y+mx)continue;if(!livre(x,z,.22,t+.07,t+1.0))continue;if(!livre(p.x,p.z,.2,Math.max(p.y+.9,t-.3),t+1.0))continue;
     // do outro lado é mais baixo? então é salto por cima (muro, janela)
     let ax=x,az=z,ay=t,salto=false;for(const e of[.62,.95]){const bx=x+fx*e,bz=z+fz*e;if(!livre(bx,bz,.26,t+.07,t+1.0))break;const b=piso(bx,t+.2,bz,0,.2);if(b<t-.42&&b>t-2.6&&livre(bx,bz,.3,b+.52,b+1.15)){ax=bx;az=bz;ay=b;salto=true;break}}
     if(HIST&&limite(ax,az)<.6)continue;p.sobe={t:0,d:.20+.15*(t-p.y)+(salto?.12:0),x:p.x,y:p.y,z:p.z,ax,ay,az,topo:t,salto};p.est='sobe';p.chao=false;p.vx=p.vz=p.vy=0;return true}return false}
-export function rodaSubida(p,dt){const s=p.sobe;s.t+=dt/s.d;const u=Math.min(1,s.t),h=suave(.18,1,u),a=suave(0,.62,u);p.x=mix(s.x,s.ax,h);p.z=mix(s.z,s.az,h);p.y=u<.62?mix(s.y,s.topo+.04,a):mix(s.topo+.04,s.salto?Math.max(s.ay,s.topo-.35):s.ay,suave(.62,1,u));if(u>=1){p.est='chao';p.sobe=null;const v=s.salto?4.6:2.6;p.vx=(s.ax-s.x);p.vz=(s.az-s.z);const l=hip(p.vx,p.vz)||1;p.vx*=v/l;p.vz*=v/l;p.chao=!s.salto;p.vy=0;if(!livre(p.x,p.z,.28,p.y+.55,p.y+1.7))p.ag=p.forcaAg=true}}
+// modo história: nadando de frente para a pedra ou o cais, ele se puxa para cima
+function saiDaAgua(p,fx,fz){for(const d of[.6,1,1.5,2.1,2.8,3.6]){const x=p.x+fx*d,z=p.z+fz*d,t=piso(x,3.5,z,0,.1);if(t<-.95||t>3.45||limite(x,z)<.6||!livre(x,z,.3,t+.5,t+1.7))continue;if(Math.abs(piso(x+fx*.5,t+1,z+fz*.5,0,.1)-t)>.5||Math.abs(piso(x-fz*.4,t+1,z+fx*.4,0,.1)-t)>.5)continue;
+    p.sobe={t:0,d:.5+.22*(t-p.y)+d*.08,x:p.x,y:p.y,z:p.z,ax:x,ay:t,az:z,topo:t,salto:false,agua:1};p.est='sobe';p.chao=false;p.vx=p.vz=p.vy=0;toca('p_agua0',{x:p.x,y:0,z:p.z,v:.8});return true}return false}
+export function rodaSubida(p,dt){const s=p.sobe;s.t+=dt/s.d;const u=Math.min(1,s.t),h=suave(s.agua?.45:.18,1,u),a=suave(0,.62,u);p.x=mix(s.x,s.ax,h);p.z=mix(s.z,s.az,h);p.y=u<.62?mix(s.y,s.topo+.04,a):mix(s.topo+.04,s.salto?Math.max(s.ay,s.topo-.35):s.ay,suave(.62,1,u));if(u>=1){p.est='chao';p.sobe=null;const v=s.salto?4.6:2.6;p.vx=(s.ax-s.x);p.vz=(s.az-s.z);const l=hip(p.vx,p.vz)||1;p.vx*=v/l;p.vz*=v/l;p.chao=!s.salto;p.vy=0;if(!livre(p.x,p.z,.28,p.y+.55,p.y+1.7))p.ag=p.forcaAg=true}}
 const PS=['p_conc','p_madeira','p_metal','p_conc','p_capim','p_terra','p_terra','p_conc','p_madeira'];
 export function somPasso(p,dt,v){if(!p.chao||v<.8){p.passo=.3;return}p.passo+=v*dt;const c=v>5.4?2.35:v>3?1.75:1.35;if(p.passo<c)return;p.passo=0;const eu=p===J.eu,quieto=p.ag||v<2.7;let s=p.sup;if(s<0){if(p.y<.12){if(eu||p.dJ<40)F.respingo(p.x,p.z,.6);toca('p_agua'+(Math.random()*3|0),eu?{v:.35,ui:0}:{x:p.x,y:p.y,z:p.z,v:.8,max:45});return}const k=((p.z+512|0)*1024+(p.x+512|0));s=W.sup?W.sup[k]:4}
   const n=PS[s]+(Math.random()*4|0);if(eu)toca(n,{v:quieto?.13:v>5.4?.42:.30,r:.94+Math.random()*.12,pan:0});else if(p.dJ<48)toca(n,{x:p.x,y:p.y,z:p.z,v:quieto?.35:v>5.4?1.25:.9,r:.92+Math.random()*.16,ref:4.5,max:quieto?18:48,ab:p.dJ>7&&p.oculto?.7:0});if(v>5.4&&(s===5||s===6||s===4)&&p.dJ<60)F.pegadaPo(p.x,p.y,p.z,.8,s)}

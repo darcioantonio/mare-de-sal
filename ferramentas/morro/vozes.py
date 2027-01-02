@@ -6,6 +6,7 @@ J=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../jogo');K=Kokoro
 mix=lambda *a:sum(v(n)*w for n,w in a)
 # quem fala: timbre, velocidade, tom (1 = normal), efeito
 Q={'p':(mix(('pm_alex',.7),('am_michael',.3)),1.14,.97,'radio'),'c':(v('pf_dora'),1.08,1.0,'radio'),'e':(mix(('pm_alex',.6),('am_fenrir',.4)),1.10,.93,''),'g':(mix(('pm_alex',.8),('am_puck',.2)),1.22,1.10,''),'k':(mix(('pm_santa',.6),('am_onyx',.4)),1.02,.88,'grito'),
+ 'j':(mix(('pm_alex',.45),('am_onyx',.55)),1.05,.92,'grito'),'u':(mix(('pm_santa',.5),('am_michael',.5)),.98,1.0,''),'l':(mix(('pm_santa',.7),('am_fenrir',.3)),1.04,.84,'grito'),
  'a':(mix(('pm_alex',.7),('am_eric',.3)),1.22,1.04,'grito'),'b':(mix(('pm_santa',.6),('am_puck',.4)),1.22,1.06,'grito'),'d':(mix(('pm_alex',.4),('am_fenrir',.6)),1.18,.95,'grito'),
  'm':(mix(('pm_santa',.75),('am_adam',.25)),1.12,1.0,''),'f':(mix(('pf_dora',.7),('af_bella',.3)),1.12,1.03,''),'o':(mix(('pm_alex',.8),('am_onyx',.2)),1.05,1.0,'falante')}
 F=[l.split('|') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'falas.txt'),encoding='utf8').read().strip().split('\n')]

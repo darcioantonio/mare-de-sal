@@ -27,7 +27,7 @@
   <div id="usa" hidden><kbd>E</kbd><span><b></b><small></small></span></div>
   <div id="aviso"></div>
   <div id="elim"></div>
-  <div id="chefe" hidden><b>Caranguejo</b><i><u></u></i></div>
+  <div id="chefe" hidden><b>Caranguejo</b><i><u></u></i></div><div id="relogio" hidden></div>
   <div id="corpo"><div class="barras"><div class="v"><div class="placas"><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="vida"><s></s><u></u></div></div><div id="nv">100</div></div>
     <div class="bolso"><span id="bplaca"><svg viewBox="0 0 24 24"><path d="M5 3h14l1 5-2 13H6L4 8z"/></svg><b>0</b><kbd>Q</kbd></span><span id="bkit"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><b>0</b><kbd>F</kbd></span><span id="bbag" hidden><svg viewBox="0 0 24 24"><path d="M8 2h8l-2 4h-4zM9 7h6c4 3 6 6 6 10 0 3-2 5-5 5H8c-3 0-5-2-5-5 0-4 2-7 6-10z"/></svg><b>0</b><kbd>H</kbd></span><span id="bgran"><svg viewBox="0 0 24 24"><path d="M9 2h7v3h-2v2.3A7.5 7.5 0 1 1 9 7.4zM17 4l4 4-1.4 1.4L16 6z"/></svg><b>0</b><kbd>G</kbd></span><span id="bfil" class="f" hidden><svg viewBox="0 0 24 24"><path d="M12 2c5 0 8 3 8 8 0 6-3 12-8 12S4 16 4 10c0-5 3-8 8-8zM8 8.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 16h6v2H9z"/></svg><b></b></span></div></div>
   <div id="arma"><div class="bal"><span></span><small></small></div><div class="n"></div><div class="o"></div></div>
@@ -62,7 +62,7 @@
 <div id="menu" class="camada" hidden>
   <div class="lado">
     <h1>Maré<br>de Sal</h1>
-    <div class="modos"><button class="modo" id="bhist"><b>História</b><span>Missão 1: desça o morro, ache o chefe e saia vivo</span></button><button class="modo" id="bjogar"><b>Battle Royale</b><span>Quarenta caem na ilha. A maré fecha. Fica um.</span></button></div>
+    <div class="modos"><button class="modo" id="bhist"><b>História</b><span>Quatro missões, cada uma em um mapa</span></button><button class="modo" id="bjogar"><b>Battle Royale</b><span>Quarenta caem na ilha. A maré fecha. Fica um.</span></button></div>
     <div class="seg" id="dif" role="group" aria-label="Dificuldade"><button data-d="0">Fácil</button><button data-d="1">Normal</button><button data-d="2">Difícil</button></div>
     <button id="bvelame"></button>
     <div class="linhas"><button id="bcomo">Como jogar</button><button id="bajustes">Ajustes</button><button id="bcreditos">Créditos</button><button id="btela">Tela cheia</button><button id="bsair" hidden>Sair do jogo</button><claude-share hidden><button>Compartilhar</button></claude-share></div>
@@ -72,18 +72,15 @@
 
 <div id="hist" class="camada" hidden><div class="mis">
   <div class="topo"><h1>Missões</h1><div class="linhas"><button id="hvolta">Voltar ao menu</button><button id="hcomo">Como jogar</button><button id="hajustes">Ajustes</button></div></div>
-  <div class="cartas">
-    <section class="carta" aria-label="Missão 1, O dono do morro"><img src="tex/missao1.webp" alt=""><div><span>Missão 1</span><b>O dono do morro</b><em id="m1est">Nova</em></div></section>
-    <section class="carta fechada" aria-label="Missão 2, em breve"><img src="tex/missao2.webp" alt=""><div><span>Missão 2</span><b>Em breve</b></div></section>
-    <section class="carta fechada" aria-label="Missão 3, em breve"><img src="tex/missao3.webp" alt=""><div><span>Missão 3</span><b>Em breve</b></div></section>
-  </div>
+  <div class="cartas" id="hcartas"></div>
   <div class="ficha"><div class="acao">
-    <p class="sub">Um helicóptero deixa você no alto do morro. Descubra onde o Caranguejo se esconde, derrube o chefe e desça até o asfalto.</p>
+    <p class="sub" id="hdesc"></p>
     <button class="jogar" id="hcont" hidden>Continuar</button><button class="jogar" id="hjogar">Começar missão</button>
     </div><div class="capit"><p class="rot">Começar de um capítulo</p><div id="hcaps"></div></div>
     <div class="opc"><p class="rot">Dificuldade</p><div class="seg" id="hdif" role="group" aria-label="Dificuldade"><button data-d="0">Fácil</button><button data-d="1">Normal</button><button data-d="2">Difícil</button></div><p class="rot">Seu exército</p><div id="hpais"></div></div>
   </div>
 </div></div>
+<div id="pronta" class="camada" hidden><button id="prb"><span id="prn"></span><b id="prt"></b><em id="prs"></em><u>Clique para começar</u></button></div>
 <div id="cine" class="camada"><i></i><i></i></div>
 <div id="pretume" class="camada"></div>
 <div id="legenda" class="camada"></div>

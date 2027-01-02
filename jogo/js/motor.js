@@ -1,5 +1,5 @@
 // Motor: alvos de desenho, pós-processamento, câmera, qualidade e resolução dinâmica.
-import {gl,EXT,tela,programa,usa,liga,tex2d,triTela,VS_TELA,M4,lim,amort,PI,esquecePrograma,toque,guarda,le,DEFS} from './nucleo.js';
+import {gl,EXT,tela,programa,usa,liga,tex2d,triTela,VS_TELA,M4,lim,amort,PI,esquecePrograma,toque,guarda,le,DEFS,HIST,MIS} from './nucleo.js';
 import {C,enviaCena} from './cena.js';
 import {W,Qd,planos,atualizaVisiveis,sombras,desenhaOpaco,desenhaCeu,desenhaAgua,ligaMundo,conta} from './mundo.js';
 export const Cam={x:0,y:20,z:0,yaw:0,pit:0,rol:0,fov:78*PI/180,perto:.05,longe:2600,m:M4.novo(),v:M4.novo(),p:M4.novo()};
@@ -51,7 +51,7 @@ export function progsMotor(){const N=NIVEIS[E.nivel];
    k+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/220.;o=vec4(k,1.);}`,{FXAA:N.msaa?0:1,BRILHO:N.brilho},'pos');
   if(N.brilho){pDesce=programa(VS_TELA,`in vec2 vUv;out vec4 o;uniform sampler2D uTexA;uniform vec4 uPl,uP2;void main(){vec2 p=uPl.zw,u=vUv*uPl.xy;vec3 c=texture(uTexA,u+p*vec2(-1,-1)).rgb+texture(uTexA,u+p*vec2(1,-1)).rgb+texture(uTexA,u+p*vec2(-1,1)).rgb+texture(uTexA,u+p).rgb;c*=.25;if(uP2.x>0.){float l=max(c.r,max(c.g,c.b));c*=max(0.,l-uP2.x)/max(l,1e-3);c=min(c,vec3(12.));}o=vec4(c,1.);}`,{},'desce');
     pSobe=programa(VS_TELA,`in vec2 vUv;out vec4 o;uniform sampler2D uTexA;uniform vec4 uPl;void main(){vec2 p=uPl.zw,u=vUv*uPl.xy;vec3 c=texture(uTexA,u).rgb*2.+texture(uTexA,u+vec2(p.x,0.)).rgb+texture(uTexA,u-vec2(p.x,0.)).rgb+texture(uTexA,u+vec2(0.,p.y)).rgb+texture(uTexA,u-vec2(0.,p.y)).rgb;o=vec4(c/6.,1.);}`,{},'sobe')}}
-export function ajustaNivel(n){E.nivel=n;DEFS.LEVE=n==='minimo'||n==='baixo'?1:0;const q=NIVEIS[n];for(const k of['sombra','sombraTam','distSom','capim','distPerto','distArv','distArv2','distObj','normal','tex','msaa'])Qd[k]=q[k];E.esc=q.esc[1]}
+export function ajustaNivel(n){E.nivel=n;DEFS.LEVE=n==='minimo'||n==='baixo'?1:0;const q=NIVEIS[n];for(const k of['sombra','sombraTam','distSom','capim','distPerto','distArv','distArv2','distObj','normal','tex','msaa'])Qd[k]=q[k];if(HIST&&MIS===2){Qd.distArv*=.6;Qd.distArv2*=.5}E.esc=q.esc[1]}
 
 // ---- câmera ----
 export function matrizCamera(){const c=Cam;M4.camera(c.m,c.x,c.y,c.z,c.yaw,c.pit,c.rol);M4.invRig(c.v,c.m);const asp=E.W/E.H;M4.persp(c.p,2*Math.atan(Math.tan(c.fov/2)/Math.max(1,asp)*Math.max(1,Math.min(asp,1.78))/1.78*1),asp,c.perto,c.longe);M4.mul(C.vp,c.p,c.v);C.vista.set(c.v);C.camM.set(c.m);C.cam[0]=c.x;C.cam[1]=c.y;C.cam[2]=c.z;C.tela[0]=E.w;C.tela[1]=E.h;C.tela[2]=1/E.w;C.tela[3]=1/E.h;planos(C.vp)}

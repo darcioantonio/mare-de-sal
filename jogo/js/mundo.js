@@ -1,5 +1,5 @@
 // Mundo: relevo, prédios, objetos, plantas, capim, água, céu e sombras.
-import {HIST,hip,gl,EXT,lib,programa,usa,liga,vao,atr,buf,Inst,tex2d,texArr,mipArr,compoe,texCompoe,triTela,VS_TELA,M4,PI,TAU,lim,desz,respira,ATR} from './nucleo.js';
+import {HIST,LAMP,MIS,hip,gl,EXT,lib,programa,usa,liga,vao,atr,buf,Inst,tex2d,texArr,mipArr,compoe,texCompoe,triTela,VS_TELA,M4,PI,TAU,lim,desz,respira,ATR} from './nucleo.js';
 import {C,CENA,enviaCena} from './cena.js';
 export const W={alt:null,tex:{},tipos:{},col:null};const NA=513;
 let P={}; // programas
@@ -73,7 +73,11 @@ void main(){float D=distance(vP,uCam.xyz);vec4 c=texture(uAlb,vec3(vU.xy,vX.x));
 #endif
  float m=texture(uLm,vU.zw).r;m=m*m*1.2;vec4 l=longe(vP);float sl=solAqui(vP,n,l,1.-ext);float me=vX.x==21.||vX.x==18.?.35:0.;
  vec3 v=normalize(uCam.xyz-vP);float q=claro(m);vec3 k=acende(alb,clamp(ru,.1,1.),me,N,v,vP,q*mix(1.,l.g*.4+.6,ext*(1.-INT)),sl);
- if(vCor.r>4.)k=vec3(3.2,2.7,1.5);o=vec4(nevoa(k,vP),1.);}`;
+ if(vCor.r>4.)k=vec3(3.2,2.7,1.5);
+#if ${LAMP?1:0}
+ if(vX.x==30.&&vCor.b>1.15){float j=fract(sin(floor(vCor.r*100.+.5)*12.9+vX.w*78.2)*4375.5);k+=mix(vec3(2.1,1.35,.62),vec3(1.2,1.5,1.7),step(.72,j))*step(j,${MIS===4?".46":".24"})*smoothstep(.0,.5,j+.2)*(.35+.65*c.g*3.)*${MIS===4?".55":".28"};}
+#endif
+o=vec4(nevoa(k,vP),1.);}`;
 // ---- objetos do atlas ----
 const VS_OBJ=`in vec3 aPos;in vec2 aUv;in vec3 aNor;in vec4 aI0,aI1;uniform vec4 uPl;out vec3 vP,vN;out vec2 vU;flat out vec4 vX;
 #inclui cena
@@ -156,7 +160,7 @@ void main(){vec3 d=uCam.xyz-vP;float D=length(d);vec3 v=d/D;float te=vX.x;vec2 p
  vec3 fun=mix(vec3(.018,.085,.115),vec3(.05,.29,.29),exp(-fd*.22));float sl=den?solLonge(vP,l):1.;vec3 lz=sh(vec3(0,1,0))+uSolCor.rgb*uSol.y*sl*.55;vec3 cor=fun*lz;float a=1.-exp(-pr*.50);
  if(te>.5){cor=mix(vec3(.52,.16,.21),vec3(.62,.28,.30),vX.y)*lz*.75;vec2 b=(1.-abs(vQ))*vH;a=mix(.30,.96,smoothstep(2.2,3.7,min(b.x,b.y)));}
  float h=max(dot(N,normalize(v+uSol.xyz)),0.);vec3 es=uSolCor.rgb*pow(h,te>.5?500.:260.)*9.*sl*(.4+F);vec3 c=mix(cor,rf,F*(te>.5?.8:1.));
- if(te<.5){float q=texture(uRuido,p*.09+w*.02).g,q2=texture(uRuido,p*.021-w*.006).b;float on=sin(fd*7.-uT*1.1+q2*7.)*.5+.5;float ep=smoothstep(.55+q*.5,.0,fd)*.9+smoothstep(.72,1.,on)*smoothstep(2.1,.2,fd)*smoothstep(.42,.72,q)*.75;ep=clamp(ep,0.,1.)*(den?1.:0.);c=mix(c,vec3(.86,.90,.90)*lz,ep*.85);a=max(a,ep*.85);a*=smoothstep(0.,.07,fd);c+=vec3(1)*smoothstep(.93,1.,q*q2*2.2)*.08*smoothstep(400.,60.,D);}
+ if(te<.5){float q=texture(uRuido,p*.09+w*.02).g,q2=texture(uRuido,p*.021-w*.006).b;float on=sin(fd*7.-uT*1.1+q2*7.)*.5+.5;float ep=smoothstep(.55+q*.5,.0,fd)*.9+smoothstep(.72,1.,on)*smoothstep(2.1,.2,fd)*smoothstep(.42,.72,q)*.75;ep=clamp(ep,0.,1.)*(den?1.:0.);c=mix(c,vec3(.86,.90,.90)*lz*${MIS===4?'.35':'1.'},ep*.85);a=max(a,ep*.85);a*=smoothstep(0.,.07,fd);c+=lz*${MIS===4?'.25':'1.'}*smoothstep(.93,1.,q*q2*2.2)*.08*smoothstep(400.,60.,D);}
  o=vec4(nevoa(c+es,vP),clamp(a+F*.6+dot(es,vec3(.3)),0.,1.));}`;
 const FS_CEU=`in vec2 vUv;out vec4 o;uniform mat4 uM;
 #inclui cena
@@ -198,7 +202,7 @@ export async function montaMundo(D,img,passo){ // D: jsons; img: imagens
   const OW=Qd.tex>=1024?4096:2048,OH=Math.round(objetos.h*OW/objetos.w);W.tex.objA=texCompoe(OW,OH,gl.SRGB8_ALPHA8,{uTexA:[img.obj_c,true],uTexB:[img.obj_r,false]},'o=vec4(texture(uTexA,vUv).rgb,faixa(uTexB,0.,2.));',{aniso:4});W.tex.objB=texCompoe(OW/2,OH/2,gl.RGBA8,{uTexA:[img.obj_n,false],uTexB:[img.obj_r,false]},'o=vec4(faixa(uTexA,0.,2.),faixa(uTexA,1.,2.),faixa(uTexB,1.,2.),1.);');
   if(img.obj2_c){const n=Qd.tex>=1024?4096:2048;W.tex.objA2=texCompoe(n,n,gl.SRGB8_ALPHA8,{uTexA:[img.obj2_c,true],uTexB:[img.obj2_r,false]},'o=vec4(texture(uTexA,vUv).rgb,faixa(uTexB,0.,2.));',{aniso:4});W.tex.objB2=texCompoe(n/2,n/2,gl.RGBA8,{uTexA:[img.obj2_n,false],uTexB:[img.obj2_r,false]},'o=vec4(faixa(uTexA,0.,2.),faixa(uTexA,1.,2.),faixa(uTexB,1.,2.),1.);')}
   passo?.();await respira();
-  C.mundo[0]=ceu.giro;C.mundo[1]=ceu.T;for(let i=0;i<9;i++)for(let k=0;k<3;k++)C.sh[i*4+k]=ceu.sh[i][k];C.sol.set(ilha.sol);
+  C.mundo[0]=ceu.giro;C.mundo[1]=ceu.T;for(let i=0;i<9;i++)for(let k=0;k<3;k++)C.sh[i*4+k]=ceu.sh[i][k];C.sol.set(ilha.sol);if(img.lamp)W.tex.lamp=texCompoe(1024,1024,gl.RGBA8,{uTexA:[img.lamp,false]},'o=texture(uTexA,vUv);',{mip:false});
   // relevo
   {const g=[],ix=[];for(let j=0;j<=16;j++)for(let i=0;i<=16;i++)g.push(i,j);for(let j=0;j<16;j++)for(let i=0;i<16;i++){const a=j*17+i;ix.push(a,a+17,a+1,a+1,a+17,a+18)}W.chaoI=new Inst(4,900);W.chaoV=vao({aPos:[new Float32Array(g),2],aI0:[W.chaoI.b,4,false,false,0,0,1]},new Uint16Array(ix))}
   // prédios
@@ -262,7 +266,7 @@ export function atualizaVisiveis(cx,cy,cz,yaw,pit,forca){ // refaz as listas só
   if(W.cap){const alto=cy-altura(cx,cz);for(const g of W.cap){const I=g.I;I.n=0;if(alto<g.r1+6){const T=TC,n=Math.ceil(g.r1/T)+1,ix=Math.floor(cx/T),iz=Math.floor(cz/T);for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){const x=(ix+a+.5)*T,z=(iz+b+.5)*T;if(Math.abs(x)>500||Math.abs(z)>500)continue;const d=hip(Math.max(0,Math.abs(x-cx)-T/2),Math.max(0,Math.abs(z-cz)-T/2)),df=hip(Math.abs(x-cx)+T/2,Math.abs(z-cz)+T/2);if(d>g.r1||df<g.r0-1)continue;const y=altura(x,z);if(y<.4||!esfera(x,y,z,5.6))continue;if(I.n<I.max){const o=I.n++*4;I.d[o]=x;I.d[o+1]=z;I.d[o+2]=((ix+a)*7+(iz+b)*13&3);I.d[o+3]=0}}}I.envia()}}}
 
 // ---- desenho ----
-export function ligaMundo(){liga(0,W.tex.alb,gl.TEXTURE_2D_ARRAY);liga(1,W.tex.nrm,gl.TEXTURE_2D_ARRAY);liga(3,W.tex.longe);liga(5,W.tex.ruido);liga(6,W.tex.alt);liga(7,W.tex.nor);liga(8,W.tex.lm);liga(11,W.tex.chao1);liga(12,W.tex.chao2);liga(15,W.tex.ceu);if(W.tex.furo)liga(16,W.tex.furo);liga(4,W.tex.ceu)}
+export function ligaMundo(){liga(0,W.tex.alb,gl.TEXTURE_2D_ARRAY);liga(1,W.tex.nrm,gl.TEXTURE_2D_ARRAY);liga(3,W.tex.longe);liga(5,W.tex.ruido);liga(6,W.tex.alt);liga(7,W.tex.nor);liga(8,W.tex.lm);liga(11,W.tex.chao1);liga(12,W.tex.chao2);liga(15,W.tex.ceu);if(W.tex.furo)liga(16,W.tex.furo);if(LAMP)liga(17,W.tex.lamp);liga(4,W.tex.ceu)}
 const des=(ni,n,t=gl.UNSIGNED_SHORT,o=0)=>{if(!n)return;gl.drawElementsInstanced(gl.TRIANGLES,ni,t,o,n);conta.tri+=ni/3*n;conta.ch++};
 export function desenhaOpaco(a2c){let u;gl.enable(gl.CULL_FACE);
   u=usa(P.pred.pronto());for(const q of W.pred){if(!q.perto.n&&!q.longe.n)continue;gl.uniform4f(u.uPl,q.esc,W.D.predios.lm[0],W.D.predios.lm[1],0);if(q.perto.n){gl.bindVertexArray(q.vp);des((q.n0+q.n1)*6,q.perto.n)}if(q.longe.n){gl.bindVertexArray(q.vl);des((q.n1+q.n2)*6,q.longe.n,gl.UNSIGNED_SHORT,q.n0*12)}}

@@ -99,3 +99,60 @@ r2|f|Graças a Deus! Obrigada, moço, obrigada!
 r3|m|Valeu, irmão! Deus te abençoe!
 o1|o|Olha o carro do ovo passando na sua porta! Trinta ovos, dez reais! Ovo fresquinho, freguesia!
 o2|o|Olha a pamonha, pamonha fresquinha! Curau, bolo de milho e pamonha!
+n0|p|Falcão Dois na escuta. Mata fechada na frente, segura firme.
+n1|c|Soldado, tem uma pista de pouso clandestina escondida nessa mata. Primeiro, acha o acampamento deles. O mapa da quadrilha está lá.
+n2|p|Até aqui deu. Agora é com você. Falcão Dois subindo.
+n3|c|O acampamento é logo ali. O mapa deve estar na casa maior.
+n4|c|Boa! São três depósitos de combustível no meio da mata. Exploda os três, que avião sem combustível não voa.
+n5|c|Um a menos. Faltam dois.
+n6|c|Dois no chão. Falta o último.
+n7|c|Acabou o combustível deles! Agora vai para a pista. O Jibóia está tentando fugir de avião.
+n8|c|Pista na sua frente. O Jibóia está perto do hangar. Cuidado com as torres.
+n9|c|Jibóia abatido. Tem um barco te esperando no rio. Desce agora!
+n10|c|Eles estão vindo pela trilha! Não para, soldado!
+n11|c|No barco! Missão cumprida. Belo trabalho, soldado.
+j1|j|Quem botou fogo no meu combustível?
+j2|j|Dessa mata ninguém sai, soldado!
+j3|j|Cerca ele! Ninguém encosta no meu avião!
+j4|j|Maldito! Você me paga!
+u0|c|Assalto no centro da cidade, soldado. Uma quadrilha inteira, com fuzil e refém. A polícia recuou.
+u1|c|Quem manda é um sujeito chamado Doutor. Entra no banco e pega o rádio deles. Assim a gente descobre onde estão os reféns.
+u2|c|Daqui você segue a pé. Usa os carros para se proteger.
+u3|c|O banco é esse aí, na sua frente. Tem gente armada lá dentro.
+u4|c|Estou ouvindo o rádio deles. Três reféns, nas casas atrás dos prédios. Marquei o mais perto no seu mapa.
+u5|c|Um livre. Faltam dois.
+u6|c|Dois livres. Falta só um.
+u7|c|Todo mundo a salvo! O Doutor está na Praça da Matriz. Vai pegar ele.
+u8|c|Essa é a praça. Ele está perto do coreto, cercado de segurança.
+u9|c|O Doutor caiu! Agora sai daí. O exército montou um bloqueio na rua de trás.
+u10|c|Tem carro cheio de bandido chegando! Corre para o bloqueio!
+u11|c|Você conseguiu, soldado. O centro é da cidade de novo.
+d1|u|Ora, ora. Mandaram um soldado só? Que falta de respeito.
+d2|u|Eu comprei essa cidade inteira, rapaz!
+d3|u|Acabem com ele! Eu pago dobrado!
+d4|u|Isso não estava no plano!
+w0|c|Silêncio no rádio, soldado. São três da manhã. O porto está cheio de arma escondida em contêiner.
+w1|c|Você entrou pelo quebra-mar. Acha o escritório e pega a lista de cargas. Ela diz quais contêineres são deles.
+w2|c|Caminho livre. Vai pela sombra.
+w3|c|O escritório é esse prédio baixo. A lista está lá dentro.
+w4|c|Achou! São quatro contêineres marcados. Coloca uma bomba em cada um. Elas só explodem no final.
+w5|c|Primeira bomba armada. Faltam três.
+w6|c|Duas armadas. Você está na metade.
+w6b|c|Três. Só falta a última.
+w7|c|As quatro estão armadas. O Almirante está no cais, do lado do navio. Não deixa ele embarcar.
+w8|c|Estou vendo o navio. O Almirante está por aí.
+w9|c|Almirante abatido! As bombas estão contando, soldado! Corre para o portão!
+w10|c|Eles estão tentando fechar a sua saída! Passa por cima!
+w11|c|Você saiu! Olha para trás, soldado. Acabou para eles.
+l1|l|Ninguém sobe no meu navio sem ser convidado!
+l2|l|Joga esse soldado no mar!
+l3|l|Solta as amarras! Segura ele aí!
+l4|l|Eu sou o dono desse mar!
+x0|a|Tem gente no mato! Tem gente no mato!
+x1|d|Ele entrou na mata! Atrás dele!
+x2|b|Ele tá atrás do carro!
+x3|a|Atravessou a rua! Pega ele!
+x4|d|Atrás do contêiner! Atrás do contêiner!
+x5|b|Liga a lanterna! Tem gente aí!
+x6|a|Que horas o patrão chega?
+x7|b|Sei não. Só mandaram ficar de olho aberto.

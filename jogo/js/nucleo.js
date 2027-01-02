@@ -15,7 +15,11 @@ export const hip=(a,b,c=0,d=0)=>Math.sqrt(a*a+b*b+c*c+d*d);
 export const angDif=(a,b)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;else if(d<-PI)d+=TAU;return d};
 export const sorte=(a=1,b=0)=>b+Math.random()*(a-b),escolhe=a=>a[Math.random()*a.length|0];
 // modo história: outra carga de mapa, escolhida no menu e lida quando a página recomeça
-const modoS=()=>{try{return sessionStorage.getItem('modo')}catch(e){return null}};export const HIST=modoS()==='historia'||/[?&]historia\b/.test(location.search);export const trocaModo=m=>{try{if(m)sessionStorage.setItem('modo',m);else sessionStorage.removeItem('modo')}catch(e){}location.reload()};
+const modoS=()=>{try{return sessionStorage.getItem('modo')}catch(e){return null}};export const HIST=modoS()==='historia'||/[?&]historia\b/.test(location.search);// missão aberta no modo história: cada uma tem o mapa dela, então trocar recarrega o jogo
+const misS=()=>{const u=/[?&]missao=([1-4])/.exec(location.search);if(u)return +u[1];try{return Math.min(4,Math.max(1,+sessionStorage.getItem('missao')||1))}catch(e){return 1}};export const MIS=HIST?misS():1;export const PRE=['','morro','mata','centro','porto'][MIS],LAMP=HIST&&MIS>=3;
+export const vaiMissao=(n,ini)=>{try{sessionStorage.setItem('missao',n);sessionStorage.setItem('modo','historia');if(ini)sessionStorage.setItem('ja',JSON.stringify(ini))}catch(e){}location.reload()};
+export const jaComeca=()=>{try{const v=sessionStorage.getItem('ja');sessionStorage.removeItem('ja');return v?JSON.parse(v):null}catch(e){return null}};
+export const trocaModo=m=>{try{if(m)sessionStorage.setItem('modo',m);else sessionStorage.removeItem('modo')}catch(e){}location.reload()};
 export const guarda=(k,v)=>{try{localStorage.setItem('maredesal2.'+k,JSON.stringify(v))}catch(e){}},le=(k,d)=>{try{const v=localStorage.getItem('maredesal2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 export const M4={
   novo:()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
@@ -59,7 +63,7 @@ export function programa(vs,fs,def={},nome=''){
     const bl=gl.getUniformBlockIndex(p,'Cena');if(bl!==gl.INVALID_INDEX)gl.uniformBlockBinding(p,bl,0);return o}};progs.push(o);return o}
 // posições fixas de atributos e unidades de textura fixas
 export const ATR=['aPos','aNor','aUv','aCor','aExt','aPes','aI0','aI1','aI2','aI3'];
-export const UNID={uAlb:0,uNrm:1,uSombra:2,uLonge:3,uEnv:4,uRuido:5,uAlt:6,uNorT:7,uLm:8,uTexA:9,uTexB:10,uChao1:11,uChao2:12,uTexC:13,uVel:13,uOssos:14,uCeu:15,uFuro:16};
+export const UNID={uAlb:0,uNrm:1,uSombra:2,uLonge:3,uEnv:4,uRuido:5,uAlt:6,uNorT:7,uLm:8,uTexA:9,uTexB:10,uChao1:11,uChao2:12,uTexC:13,uVel:13,uOssos:14,uCeu:15,uFuro:16,uLamp:17};
 let progAtual=null;export const usa=p=>{if(progAtual!==p){gl.useProgram(p.p);progAtual=p}return p.u};export const esquecePrograma=()=>progAtual=null;
 export const liga=(un,tex,alvo=gl.TEXTURE_2D)=>{gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(alvo,tex)};
 

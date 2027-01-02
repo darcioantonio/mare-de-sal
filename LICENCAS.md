@@ -36,7 +36,7 @@ Os trabalhos abaixo são de outras pessoas, com licença livre. Todos foram adap
 |---|---|---|---|
 | Corpo dos bandidos (malha base) | MakeHuman Community | CC0 | [GitHub](https://github.com/makehumancommunity/makehuman) |
 
-O morro, as casas, a missão, os personagens e as falas são originais. As vozes foram geradas com Kokoro TTS (Apache 2.0).
+O morro, a mata, o centro, o porto, as casas, as missões, os personagens e as falas são originais. As vozes foram geradas com Kokoro TTS (Apache 2.0).
 
 ## Cenário
 

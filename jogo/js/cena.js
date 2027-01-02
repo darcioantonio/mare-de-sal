@@ -1,9 +1,9 @@
 // Trechos de shader compartilhados e o bloco de dados da cena.
-import {gl,lib,EXT} from './nucleo.js';
+import {gl,lib,EXT,LAMP} from './nucleo.js';
 export const CENA=new Float32Array(4*4*4+4*(10+3+3+9+2));const N=new Map();let o=64;
 for(const[k,n]of[['cam',1],['sol',1],['solCor',1],['nev',1],['nevSol',1],['gas',1],['gasC',1],['vento',1],['somP',1],['tela',1],['luzP',3],['luzC',3],['sh',9],['mundo',2]]){N.set(k,CENA.subarray(o,o+4*n));o+=4*n}
 export const C=Object.fromEntries(N);C.vp=CENA.subarray(0,16);C.vista=CENA.subarray(16,32);C.camM=CENA.subarray(32,48);C.somM=CENA.subarray(48,64);
-let ubo;export function iniciaCena(){ubo=gl.createBuffer();gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bufferData(gl.UNIFORM_BUFFER,CENA.byteLength,gl.DYNAMIC_DRAW);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo)}
+C.mundo[5]=C.mundo[6]=C.mundo[7]=1;let ubo;export function iniciaCena(){ubo=gl.createBuffer();gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bufferData(gl.UNIFORM_BUFFER,CENA.byteLength,gl.DYNAMIC_DRAW);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo)}
 export function enviaCena(){gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bufferSubData(gl.UNIFORM_BUFFER,0,CENA)}
 lib('cena',`layout(std140) uniform Cena{mat4 uVP,uVista,uCamM,uSomM;vec4 uCam,uSol,uSolCor,uNev,uNevSol,uGas,uGasC,uVento,uSomP,uTela;vec4 uLuzP[3],uLuzC[3],uSH[9],uMundo[2];};
 #define uT uCam.w
@@ -16,7 +16,7 @@ float altT(ivec2 p){return texelFetch(uAlt,clamp(p,ivec2(0),ivec2(512)),0).r;}
 float altura(vec2 xz){vec2 g=(xz+512.)*.5;ivec2 i=ivec2(floor(g));vec2 f=g-vec2(i);float b=altT(i+ivec2(1,0)),c=altT(i+ivec2(0,1));if(f.x+f.y<=1.){float a=altT(i);return a+(b-a)*f.x+(c-a)*f.y;}float e=altT(i+ivec2(1,1));return e+(c-e)*(1.-f.x)+(b-e)*(1.-f.y);}
 `);
 lib('ceu',`uniform sampler2D uCeu;
-vec3 ceu(vec3 d,float lod){float e=asin(clamp(d.y,-1.,1.))/PI*180.;vec2 uv=vec2(atan(d.z,d.x)/(2.*PI)+uMundo[0].x,(90.-max(e,-1.5))/92.);vec3 c=textureLod(uCeu,uv,lod).rgb*uMundo[0].y;vec3 ch=vec3(.16,.145,.10);return mix(ch*(uSH[0].rgb*.6+.25),c,smoothstep(-.12-lod*.03,.02+lod*.03,d.y));}
+vec3 ceu(vec3 d,float lod){float e=asin(clamp(d.y,-1.,1.))/PI*180.;vec2 uv=vec2(atan(d.z,d.x)/(2.*PI)+uMundo[0].x,(90.-max(e,-1.5))/92.);vec3 c=textureLod(uCeu,uv,lod).rgb*uMundo[0].y*uMundo[1].yzw;vec3 ch=vec3(.16,.145,.10);return mix(ch*(uSH[0].rgb*.6+.25),c,smoothstep(-.12-lod*.03,.02+lod*.03,d.y));}
 `);
 // névoa do ar + gás: calculados ao longo do raio, sem malha
 lib('nevoa',`
@@ -36,7 +36,9 @@ lib('luz',`#ifndef FORA_N
 #define FORA_N 0
 #endif
 #inclui ceu
-uniform sampler2DShadow uSombra;uniform sampler2D uLonge;
+uniform sampler2DShadow uSombra;uniform sampler2D uLonge;${LAMP?`uniform sampler2D uLamp;
+// luz dos postes, assada vista de cima: cor e força em cada metro, some com a altura
+vec3 lampada(vec3 wp,vec3 n,float chao){vec4 t=textureLod(uLamp,(wp.xz+n.xz*.6+512.)/1024.,0.);return t.rgb*t.rgb*9.*(.42+.58*max(n.y,0.))*(1.-.86*smoothstep(4.5,10.,wp.y-chao));}`:''}
 vec3 sh(vec3 n){return max(vec3(0.),.282095*uSH[0].rgb+.488603*(n.y*uSH[1].rgb+n.z*uSH[2].rgb+n.x*uSH[3].rgb)+1.092548*(n.x*n.y*uSH[4].rgb+n.y*n.z*uSH[5].rgb+n.x*n.z*uSH[7].rgb)+.315392*(3.*n.z*n.z-1.)*uSH[6].rgb+.546274*(n.x*n.x-n.y*n.y)*uSH[8].rgb);}
 vec4 longe(vec3 wp){return textureLod(uLonge,(wp.xz+512.)/1024.,0.);} // altura da sombra, oclusão, copa, chão
 float solLonge(vec3 wp,vec4 l){float s=smoothstep(-.55,.35,wp.y-l.r);return s*(1.-l.b*(1.-smoothstep(2.5,7.,wp.y-l.a)));}
@@ -58,7 +60,7 @@ float solAqui(vec3 wp,vec3 n,vec4 l,float interno){
  return lg;}
 float INT=0.; // 0 rua, 1 dentro de construção
 float claro(float m){INT=1.-smoothstep(.10,.55,m);return .16+.84*pow(max(m,0.),.42);}
-vec3 acende(vec3 alb,float ru,float me,vec3 n,vec3 v,vec3 wp,float ao,float sol){vec3 L=uSol.xyz;float nl=max(dot(n,L),0.),nv=max(dot(n,v),.02);vec3 f0=mix(vec3(.04),alb,me),dif=alb*(1.-me);vec3 am=mix(sh(n),vec3(.80,.74,.65)*(.88+.16*n.y+.05*n.x),INT);vec3 c=dif*am*ao;
+vec3 acende(vec3 alb,float ru,float me,vec3 n,vec3 v,vec3 wp,float ao,float sol){vec3 L=uSol.xyz;float nl=max(dot(n,L),0.),nv=max(dot(n,v),.02);vec3 f0=mix(vec3(.04),alb,me),dif=alb*(1.-me);vec3 am=mix(sh(n),vec3(.80,.74,.65)*(.88+.16*n.y+.05*n.x),INT);vec3 c=dif*am*ao;${LAMP?'c+=(dif+f0*.25)*lampada(wp,n,longe(wp).a)*(1.-INT);':''}
  if(nl*sol>.001){vec3 h=normalize(L+v);float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),a=max(ru*ru,.012),a2=a*a,d=nh*nh*(a2-1.)+1.;float D=a2/(d*d),k=(ru+1.)*(ru+1.)*.125,G=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k));vec3 F=f0+(1.-f0)*pow(1.-vh,5.);c+=(dif+min(D*G,40.)*F)*uSolCor.rgb*(nl*sol);}
 #ifndef SEM_REFLEXO
  vec3 r=reflect(-v,n);vec3 F=f0+(max(vec3(1.-ru),f0)-f0)*pow(1.-nv,5.);c+=mix(ceu(r,2.+ru*6.)*ao*ao,am*ao*(.55+.45*r.y),INT)*F*(1.-.55*ru);

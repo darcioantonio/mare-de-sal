@@ -4,6 +4,8 @@
 
 Battle royale em primeira pessoa numa ilha de salinas. Quarenta caem na ilha, a maré tóxica fecha, fica um. Você joga contra 39 inimigos do computador.
 
+No modo história são quatro missões, cada uma com mapa próprio: O dono do morro, Mata fechada, Centro e O porto.
+
 - **Windows:** [baixar o MareDeSal.exe](https://github.com/darcioantonio/mare-de-sal/releases/latest/download/MareDeSal.exe)
 - **Página do jogo:** [mare-de-sal.vercel.app](https://mare-de-sal.vercel.app)
 - **Navegador:** [jogar sem baixar nada](https://mare-de-sal.vercel.app/jogar/)

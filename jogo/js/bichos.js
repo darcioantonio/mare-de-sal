@@ -1,5 +1,5 @@
 // Bichos do morro: caramelo, rottweiler que morde, gato, galinha, pombo e urubu. Cada quadro da animação é uma linha de textura.
-import {hip,gl,programa,usa,liga,vao,buf,Inst,tex2d,lim,mix,sorte,escolhe,PI,TAU,angDif,amort,desz,texCompoe} from './nucleo.js';
+import {hip,gl,programa,usa,liga,vao,buf,Inst,tex2d,lim,mix,sorte,escolhe,PI,TAU,angDif,amort,desz,texCompoe,MIS} from './nucleo.js';
 import {C} from './cena.js';
 import {W,Qd,altura,esfera,conta,Som,limite} from './mundo.js';
 import {piso,livre,livreEntre} from './fisica.js';
@@ -26,7 +26,7 @@ export function progsBichos(){pB=programa(VS,FS,{SOMBRA:Qd.sombra},'bicho');pS=p
 const PEL={caramelo:[[1,1,1],[.82,.74,.68],[1.16,1.12,1.0],[.93,.86,.78],[.17,.19,.24],[1.3,1.45,1.75],[.62,.50,.42]].map(c=>[c,0,[.4,.25,.12]]),rott:[[[1,1,1],0,[.05,.04,.04]]],galinha:[[[1,1,1],0,[.35,.16,.07]],[[1,1,1],.25,[.8,.78,.72]],[[1,1,1],.5,[.08,.07,.07]],[[1.35,1.15,.8],0,[.5,.3,.12]]],pombo:[[[1,1,1],0,[.4,.42,.48]],[[.75,.78,.85],0,[.3,.32,.38]],[[1.5,1.45,1.4],0,[.7,.7,.7]]],urubu:[[[1,1,1],0,[.03,.03,.03]]]};
 let ib=0;function cria(t,x,z,o={}){if(!B[t])return null;const q=PEL[t],p=q[t==='caramelo'&&ib%3?ib%4:(ib*5+(x*7|0)&1023)%q.length],b={t,i:ib++,x,z,y:o.y??piso(x,altura(x,z)+.8,z,0),yaw:Math.random()*TAU,v:0,est:'para',tE:Math.random()*3,cl:'',fq:Math.random()*8,esc:t==='rott'?sorte(1.08,.96):sorte(1.12,.88),tin:p[0],du:p[1],c:p[2],vida:t==='rott'?70:t==='galinha'?10:40,vivo:true,rol:0,casa:[x,z],alvo:null,tL:Math.random()*9,tB:0,...o};L.push(b);return b}
 export function iniciaBichos(D){L=[];ib=0;trilha=[];susto=0;if(!D||!B.caramelo)return;for(const t of['caramelo','rott','gato','galinha'])for(const[x,z]of D[t]||[]){const y=piso(x,altura(x,z)+.8,z,0);if(livre(x,z,.2,y+.3,y+.6))cria(t,x,z)}for(const[x,y,z]of D.pombo)cria('pombo',x,z,{y,y0:y});
-  for(let k=0;k<11;k++)cria('urubu',0,0,{y:0,cx:[-60,70,10][k%3],cz:[-60,20,110][k%3],cy:[158,132,104][k%3]+k*2.2,r:16+k*3.4,f:k*1.9,w:.10+.02*(k%4),esc:1})}
+  if(MIS<3)for(let k=0;k<11;k++)cria('urubu',0,0,{y:0,cx:[-60,70,10][k%3],cz:[-60,20,110][k%3],cy:[158,132,104][k%3]+k*2.2,r:16+k*3.4,f:k*1.9,w:.10+.02*(k%4),esc:1})}
 export const Bichos=()=>L;
 // quem volta ao ponto de salvamento encontra os cães de volta na casa deles
 export function acalmaBichos(){trilha=[];for(const b of L)if(b.t==='rott'&&b.vivo){b.x=b.casa[0];b.z=b.casa[1];b.y=piso(b.x,altura(b.x,b.z)+.8,b.z,0);b.est='para';b.tE=3;b.ciente=0;b.tU=-99}}

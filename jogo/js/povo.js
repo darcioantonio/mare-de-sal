@@ -1,5 +1,5 @@
 // Moradores, reféns e os sons do dia a dia do morro. Morador grita, se abaixa e morre se levar tiro.
-import {hip,lim,sorte,escolhe,PI,TAU,amort,angDif} from './nucleo.js';
+import {hip,lim,sorte,escolhe,PI,TAU,amort,angDif,MIS} from './nucleo.js';
 import {altura,W,limite,esfera} from './mundo.js';
 import {piso,livre,livreEntre} from './fisica.js';
 import {Cam} from './motor.js';
@@ -45,7 +45,7 @@ export function soltaRefem(dt){const p=J.eu;for(const q of REF){if(q.solto||q.mo
 // ---- o barulho do morro: galo, riso, bebê, moto, carro do ovo, rádio na venda e fogos de aviso ----
 function longe(p,a,b){const g=Math.random()*TAU,r=a+Math.random()*(b-a),x=p.x+Math.cos(g)*r,z=p.z+Math.sin(g)*r;return{x,z,y:altura(x,z)+2}}
 export function avisaFogos(){nFog=9;tFog=.6}
-function ambienteSom(dt,p,t){tA-=dt;if(tA<=0){tA=3.5+Math.random()*6.5;const calmo=t-p.tiro>8,r=Math.random(),q=longe(p,18,55),o=(n,v,max=90)=>S.toca(n,{...q,v,max,ref:14,r:.92+Math.random()*.16});if(r<.16)o('galo'+(Math.random()*2|0),.9,110);else if(r<.30)o('cao'+(Math.random()*4|0),.8,100);else if(r<.42)o('moto',.9,120);else if(calmo&&r<.56)o('riso'+(Math.random()*2|0),.7,60);else if(r<.66)o('bebe',.55,60);else if(calmo&&r<.72)o('tosse',.6,45);else if(calmo&&r<.80)o('gato0',.5,50);else if(calmo&&r<.88)o('galinha'+(Math.random()*3|0),.6,50)}
+function ambienteSom(dt,p,t){if(MIS!==1){tA-=dt;if(tA<=0){tA=5+Math.random()*9;const q=longe(p,24,70),o=(n,v,max=110)=>S.toca(n,{...q,v,max,ref:14,r:.92+Math.random()*.16}),r=Math.random();if(MIS===2){if(r<.3)o('asas',.7);else if(r<.5)o('galo'+(Math.random()*2|0),.35)}else if(MIS===3){if(r<.3)o('sirene',.35,160);else if(r<.55)o('buzina',.5,150);else if(r<.7)o('cao'+(Math.random()*4|0),.6);else if(r<.85)o('moto',.7,130)}else{if(r<.3)o('i_metal'+(Math.random()*3|0),.6);else if(r<.5)o('cao'+(Math.random()*4|0),.6);else if(r<.62)o('buzina',.3,160)}}S.laco('pagode',0);return}tA-=dt;if(tA<=0){tA=3.5+Math.random()*6.5;const calmo=t-p.tiro>8,r=Math.random(),q=longe(p,18,55),o=(n,v,max=90)=>S.toca(n,{...q,v,max,ref:14,r:.92+Math.random()*.16});if(r<.16)o('galo'+(Math.random()*2|0),.9,110);else if(r<.30)o('cao'+(Math.random()*4|0),.8,100);else if(r<.42)o('moto',.9,120);else if(calmo&&r<.56)o('riso'+(Math.random()*2|0),.7,60);else if(r<.66)o('bebe',.55,60);else if(calmo&&r<.72)o('tosse',.6,45);else if(calmo&&r<.80)o('gato0',.5,50);else if(calmo&&r<.88)o('galinha'+(Math.random()*3|0),.6,50)}
   // carro do ovo passando
   tOvo-=dt;if(tOvo<=0){tOvo=100+Math.random()*90;ovo={x:p.x-60,z:Math.min(200,p.z+45),n:Math.random()<.7?'v_o1':'v_o2',k:2,t:0}}if(ovo){ovo.t-=dt;ovo.x+=dt*7;if(ovo.t<=0){if(ovo.k--<=0)ovo=null;else{ovo.t=(W.D.som.historia[ovo.n]?.[1]||6)+1.2;S.toca(ovo.n,{x:ovo.x,y:altura(ovo.x,ovo.z)+2,z:ovo.z,v:1.5,ref:18,max:130})}}}
   let m=99;for(const l of lojas){const d=hip(l[0]-Cam.x,(l[1]+1.2-Cam.y)*2,l[2]-Cam.z);if(d<m)m=d}S.laco('pagode',m<34?(1-m/34)**1.6*.42:0);
